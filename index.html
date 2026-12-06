@@ -2,13 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d18"><meta name="description" content="YT Finance - إدارة الأموال الشخصية">
+<meta name="theme-color" content="#080d18"><meta name="description" content="YT Finance - إدارة الأموال الشخصية"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="YT Finance"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest"><title>YT Finance</title>
 <style>
 :root{color-scheme:dark;--bg:#070b13;--panel:#101a2a;--panel2:#14243a;--line:#203650;--blue:#168cff;--cyan:#51c8ff;--green:#27d7a0;--red:#ff6378;--muted:#8fa3bd;--text:#f3f7ff}
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#12325a 0%,#080e19 48%,#070b13 100%);color:var(--text);font-family:system-ui,Arial,sans-serif;min-height:100vh}
 .desktop-block{display:none}.app{max-width:560px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 15px calc(28px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 24px}.brand{font-size:22px;font-weight:950;letter-spacing:.5px}.brand b{color:var(--blue)}.subbrand{font-size:10px;color:var(--muted);letter-spacing:1.4px}
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 24px}.brand{font-size:22px;font-weight:950;letter-spacing:.5px}.brand b{color:var(--blue)}.subbrand{font-size:10px;color:var(--muted);letter-spacing:1.4px}.install-btn{background:#142e4a;color:#d8edff;border:1px solid #28639a;padding:8px 11px;min-height:36px;font-size:11px}
 .greeting{margin:0 2px 17px}.greeting h1{font-size:23px;margin:0 0 5px}.greeting p{color:var(--muted);font-size:12px;margin:0}
 .balance-card{position:relative;overflow:hidden;padding:21px;border:1px solid #245083;border-radius:23px;background:linear-gradient(135deg,#123966,#0e2138 65%,#0d192a);box-shadow:0 14px 35px #0005}
 .balance-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #6dbdff22;border-radius:50%;left:-65px;top:-100px;box-shadow:0 0 0 24px #6dbdff0a,0 0 0 48px #6dbdff08}
@@ -28,7 +28,7 @@ button{font:inherit;border:0;border-radius:12px;min-height:42px;padding:10px 14p
 <body>
 <div class="desktop-block"><div class="desktop-card"><div class="brand">YT <b>FINANCE</b></div><br><strong>مصمم للموبايل فقط</strong><p>افتح YC Finance من هاتفك للحصول على التجربة الكاملة. بياناتك محفوظة محليًا على هذا الجهاز.</p></div></div>
 <main class="app">
-<header><div><div class="brand">YT <b>FINANCE</b></div><div class="subbrand">PERSONAL MONEY TRACKER</div></div><div class="subbrand">LOCAL • PRIVATE</div></header>
+<header><div><div class="brand">YT <b>FINANCE</b></div><div class="subbrand">PERSONAL MONEY TRACKER</div></div><button class="install-btn" id="installApp" type="button">تثبيت التطبيق</button></header>
 <section class="greeting"><h1>إدارة أموالك 💠</h1><p id="todayLabel">تابع دخلك ومصروفاتك بسهولة</p></section>
 <section class="balance-card"><div class="balance-label">الرصيد الحالي</div><div class="balance" id="balance">0.00 EGP</div><div class="balance-foot"><span>صافي أموالك</span><span id="txCount">0 عملية مسجلة</span></div></section>
 <section class="stats">
@@ -47,7 +47,7 @@ button{font:inherit;border:0;border-radius:12px;min-height:42px;padding:10px 14p
 <div class="foot">بياناتك محفوظة على جهازك فقط • لا يتم رفعها إلى أي خادم<br>YT FINANCE © 2026 — YT TECHNOLOGY</div>
 </main>
 <script>
-const $=id=>document.getElementById(id), STORAGE_KEY="yt_finance_data";
+const $=id=>document.getElementById(id), STORAGE_KEY="yt_finance_data";\nlet deferredInstallPrompt=null;const installButton=$("installApp");window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false});window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;installButton.hidden=true});installButton.hidden=true;installButton.addEventListener("click",async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installButton.hidden=true}else{alert("لتثبيت التطبيق: افتح قائمة المتصفح ⋮ ثم اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.")}});
 let transactions=[];
 try{const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");transactions=Array.isArray(raw)?raw.filter(t=>t&&typeof t==="object"&&Number.isFinite(Number(t.amount))&&Number(t.amount)>0&&["income","expense"].includes(t.type)):[]}catch(e){transactions=[]}
 const localDate=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
