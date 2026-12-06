@@ -1,154 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="YT Finance - Personal Finance Dashboard">
-<link rel="manifest" href="manifest.webmanifest">
-<title>YT Finance</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18"><meta name="description" content="YT Finance - إدارة الأموال الشخصية">
+<link rel="manifest" href="manifest.webmanifest"><title>YT Finance</title>
 <style>
-:root{--bg:#080d18;--panel:#101a2b;--blue:#168cff;--text:#f3f7ff;--muted:#91a1b9;--red:#ff5b70;--green:#23d69b}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#102748,#080d18 60%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-.container{max-width:1100px;margin:auto;padding:25px 18px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
-.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:var(--blue)}
-.tag{color:var(--muted);font-size:12px}
-h1{font-size:26px;margin:0 0 8px}
-.subtitle{color:var(--muted);margin-bottom:25px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card,.panel{background:linear-gradient(145deg,#14233a,#0d1625);border:1px solid #203653;border-radius:17px;padding:19px}
-.card small{color:var(--muted)}
-.amount{font-size:24px;font-weight:bold;margin-top:13px;direction:ltr;text-align:right}
-.blue{color:var(--blue)}.green{color:var(--green)}.red{color:var(--red)}
-.content{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-h2{font-size:17px;margin:0 0 18px}
-label{display:block;color:var(--muted);font-size:13px;margin:13px 0 7px}
-input,select{width:100%;padding:13px;background:#091322;border:1px solid #29415f;border-radius:10px;color:white;font-size:15px;outline:none}
-input:focus,select:focus{border-color:var(--blue)}
-button{border:0;border-radius:10px;padding:12px 17px;font-weight:bold;cursor:pointer}
-.primary{background:var(--blue);color:white;width:100%;margin-top:17px}
-.secondary{background:#1a2c45;color:white}
-.delete{background:#321b29;color:#ff8493;padding:8px 11px}
-.transactions{margin-top:18px}
-table{width:100%;border-collapse:collapse;text-align:right}
-th,td{padding:14px 9px;border-bottom:1px solid #24344b;font-size:13px}
-th{color:var(--muted)}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
-@media(max-width:750px){.cards{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}.amount{font-size:21px}.container{padding:20px 13px}}
-@media(max-width:360px){.cards{grid-template-columns:1fr}}
+:root{color-scheme:dark;--bg:#070b13;--panel:#101a2a;--panel2:#14243a;--line:#203650;--blue:#168cff;--cyan:#51c8ff;--green:#27d7a0;--red:#ff6378;--muted:#8fa3bd;--text:#f3f7ff}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#12325a 0%,#080e19 48%,#070b13 100%);color:var(--text);font-family:system-ui,Arial,sans-serif;min-height:100vh}
+.desktop-block{display:none}.app{max-width:560px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 15px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 24px}.brand{font-size:22px;font-weight:950;letter-spacing:.5px}.brand b{color:var(--blue)}.subbrand{font-size:10px;color:var(--muted);letter-spacing:1.4px}
+.greeting{margin:0 2px 17px}.greeting h1{font-size:23px;margin:0 0 5px}.greeting p{color:var(--muted);font-size:12px;margin:0}
+.balance-card{position:relative;overflow:hidden;padding:21px;border:1px solid #245083;border-radius:23px;background:linear-gradient(135deg,#123966,#0e2138 65%,#0d192a);box-shadow:0 14px 35px #0005}
+.balance-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #6dbdff22;border-radius:50%;left:-65px;top:-100px;box-shadow:0 0 0 24px #6dbdff0a,0 0 0 48px #6dbdff08}
+.balance-label{font-size:12px;color:#c2d8f1}.balance{font-size:34px;font-weight:850;direction:ltr;text-align:right;margin:7px 0 15px;letter-spacing:-.8px}.balance-foot{display:flex;justify-content:space-between;color:#c1d5ec;font-size:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.stat,.panel{background:linear-gradient(145deg,#122035,#0d1726);border:1px solid var(--line);border-radius:18px;padding:15px}.stat-label{font-size:11px;color:var(--muted)}.stat-value{font-size:19px;font-weight:800;direction:ltr;text-align:right;margin-top:8px}.income{color:var(--green)}.expense{color:var(--red)}.blue{color:var(--cyan)}
+.panel{margin-top:12px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}.panel h2{font-size:15px;margin:0}.hint{font-size:10px;color:var(--muted)}
+.chart-wrap{height:190px;position:relative;width:100%}canvas{width:100%;height:100%;display:block}.legend{display:flex;justify-content:center;gap:20px;font-size:11px;color:var(--muted);margin-top:9px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:5px}.dot.in{background:var(--green)}.dot.out{background:var(--red)}
+form label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input,select{width:100%;border:1px solid #29425f;background:#091322;color:var(--text);border-radius:12px;padding:13px;font-size:15px;outline:none;min-height:46px}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #168cff20}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;border:0;border-radius:12px;min-height:42px;padding:10px 14px;font-weight:750;cursor:pointer}.primary{width:100%;margin-top:16px;background:linear-gradient(100deg,#0878ed,#21a4ff);color:white;box-shadow:0 7px 20px #168cff30}.secondary{background:#1b304b;color:#dcecff;border:1px solid #294563;font-size:11px}.danger{background:#351c2a;color:#ff9aaa;border:1px solid #633044;font-size:11px}
+.toolbar{display:flex;gap:8px;align-items:center}.toolbar input{min-height:40px;padding:9px 11px;font-size:13px}
+.tx-list{display:flex;flex-direction:column;gap:8px}.tx{display:flex;align-items:center;gap:11px;padding:11px;border-radius:13px;background:#0b1523;border:1px solid #1c3047}.tx-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#142a40;font-size:17px;flex:none}.tx-main{min-width:0;flex:1}.tx-title{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx-date{font-size:10px;color:var(--muted);margin-top:3px}.tx-side{text-align:left;direction:ltr;white-space:nowrap}.tx-amount{font-size:13px;font-weight:800}.tx-delete{display:block;min-height:auto;padding:3px 0;background:none;color:#8094ad;font-size:10px;margin-right:auto}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:25px 8px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.foot{text-align:center;color:#667d98;font-size:10px;padding:24px 0 8px}
+@media(min-width:760px){body{background:#070b13}.app{display:none}.desktop-block{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:30px}.desktop-card{max-width:420px;text-align:center;padding:35px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}.desktop-card strong{font-size:23px}.desktop-card p{color:var(--muted);line-height:1.8;font-size:14px}}
+@media(max-width:380px){.app{padding-left:11px;padding-right:11px}.balance{font-size:29px}.stat-value{font-size:17px}.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-<div class="logo">YT <span>FINANCE</span></div>
-<div class="tag">PERSONAL FINANCIAL SYSTEM</div>
-</header>
-
-<h1>لوحة التحكم المالية</h1>
-<div class="subtitle">تابع أموالك وإيرادات ومصروفات YT Technology</div>
-
-<section class="cards">
-<div class="card"><small>إجمالي الرصيد</small><div class="amount blue" id="balance">0 EGP</div></div>
-<div class="card"><small>الإيرادات</small><div class="amount green" id="income">0 EGP</div></div>
-<div class="card"><small>المصروفات</small><div class="amount red" id="expenses">0 EGP</div></div>
-<div class="card"><small>صافي الربح</small><div class="amount" id="profit">0 EGP</div></div>
+<div class="desktop-block"><div class="desktop-card"><div class="brand">YT <b>FINANCE</b></div><br><strong>مصمم للموبايل فقط</strong><p>افتح YC Finance من هاتفك للحصول على التجربة الكاملة. بياناتك محفوظة محليًا على هذا الجهاز.</p></div></div>
+<main class="app">
+<header><div><div class="brand">YT <b>FINANCE</b></div><div class="subbrand">PERSONAL MONEY TRACKER</div></div><div class="subbrand">LOCAL • PRIVATE</div></header>
+<section class="greeting"><h1>إدارة أموالك 💠</h1><p id="todayLabel">تابع دخلك ومصروفاتك بسهولة</p></section>
+<section class="balance-card"><div class="balance-label">الرصيد الحالي</div><div class="balance" id="balance">0.00 EGP</div><div class="balance-foot"><span>صافي أموالك</span><span id="txCount">0 عملية مسجلة</span></div></section>
+<section class="stats">
+<div class="stat"><div class="stat-label">إجمالي الإيرادات</div><div class="stat-value income" id="income">0 EGP</div></div>
+<div class="stat"><div class="stat-label">إجمالي المصروفات</div><div class="stat-value expense" id="expenses">0 EGP</div></div>
 </section>
-
-<section class="content">
-<div class="panel">
-<h2>إضافة معاملة جديدة</h2>
+<section class="panel"><div class="panel-head"><h2>📊 حركة الأموال</h2><span class="hint">آخر 6 شهور</span></div><div class="chart-wrap"><canvas id="financeChart" aria-label="رسم بياني للإيرادات والمصروفات"></canvas></div><div class="legend"><span><i class="dot in"></i>الإيرادات</span><span><i class="dot out"></i>المصروفات</span></div></section>
+<section class="panel"><div class="panel-head"><h2>➕ إضافة معاملة</h2><span class="hint">سجّل حركتك المالية</span></div>
 <form id="transactionForm">
-<label>نوع المعاملة</label>
-<select id="type"><option value="income">إيراد</option><option value="expense">مصروف</option></select>
-<label>وصف المعاملة</label>
-<input id="description" placeholder="مثال: تصميم موقع" required maxlength="80">
-<label>المبلغ بالجنيه المصري</label>
-<input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
-<label>التاريخ</label>
-<input id="date" type="date" required>
-<button class="primary" type="submit">+ إضافة المعاملة</button>
-</form>
-</div>
-
-<div class="panel">
-<h2>ملخص الحساب</h2>
-<p class="tag">إجمالي العمليات المسجلة</p>
-<div class="amount blue" id="count">0</div>
-<p class="tag" style="margin-top:28px">صافي حركة الأموال</p>
-<div class="amount" id="net">0 EGP</div>
-<div class="actions">
-<button class="secondary" id="export">تصدير CSV</button>
-<button class="secondary" id="clear">مسح كل البيانات</button>
-</div>
-<p class="tag" style="margin-top:20px">البيانات محفوظة محليًا على هذا الجهاز.</p>
-</div>
-</section>
-
-<section class="panel transactions">
-<h2>سجل المعاملات</h2>
-<div style="overflow-x:auto">
-<table>
-<thead><tr><th>الوصف</th><th>النوع</th><th>التاريخ</th><th>المبلغ</th><th></th></tr></thead>
-<tbody id="list"></tbody>
-</table>
-</div>
-</section>
-<footer>YT FINANCE © 2026 — YT TECHNOLOGY</footer>
-</div>
-
+<div class="two"><div><label for="type">نوع المعاملة</label><select id="type"><option value="income">إيراد +</option><option value="expense">مصروف −</option></select></div><div><label for="amount">المبلغ (جنيه)</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div></div>
+<label for="description">وصف المعاملة</label><input id="description" maxlength="80" placeholder="مثال: تصميم موقع أو مواصلات" required>
+<label for="date">التاريخ</label><input id="date" type="date" required>
+<button class="primary" type="submit">حفظ المعاملة</button>
+</form></section>
+<section class="panel"><div class="panel-head"><h2>📒 سجل المعاملات</h2><span class="hint" id="visibleCount">0 عملية</span></div><div class="toolbar"><input id="search" type="search" placeholder="ابحث في المعاملات..." aria-label="بحث في المعاملات"></div><div class="tx-list" id="list" style="margin-top:12px"></div><div class="actions"><button class="secondary" id="export">تصدير CSV</button><button class="secondary" id="backup">نسخة احتياطية JSON</button><button class="danger" id="clear">مسح كل البيانات</button></div></section>
+<div class="foot">بياناتك محفوظة على جهازك فقط • لا يتم رفعها إلى أي خادم<br>YT FINANCE © 2026 — YT TECHNOLOGY</div>
+</main>
 <script>
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id), STORAGE_KEY="yt_finance_data";
 let transactions=[];
-try{transactions=JSON.parse(localStorage.getItem("yt_finance_data")||"[]")}catch(e){transactions=[]}
-$("date").value=new Date().toISOString().slice(0,10);
-
-function money(n){return n.toLocaleString("en-EG",{maximumFractionDigits:2})+" EGP"}
-function save(){localStorage.setItem("yt_finance_data",JSON.stringify(transactions));render()}
+try{const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");transactions=Array.isArray(raw)?raw.filter(t=>t&&typeof t==="object"&&Number.isFinite(Number(t.amount))&&Number(t.amount)>0&&["income","expense"].includes(t.type)):[]}catch(e){transactions=[]}
+const localDate=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+$("date").value=localDate();$("todayLabel").textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+const money=n=>Number(n||0).toLocaleString("en-EG",{minimumFractionDigits:2,maximumFractionDigits:2})+" EGP";
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(transactions));render()}catch(e){alert("مساحة التخزين ممتلئة. صدّر نسخة احتياطية واحذف بعض البيانات.");}}
 function render(){
-let income=0,expenses=0;
-transactions.forEach(t=>{if(t.type==="income")income+=t.amount;else expenses+=t.amount});
-let balance=income-expenses;
-$("balance").textContent=money(balance);
-$("income").textContent=money(income);
-$("expenses").textContent=money(expenses);
-$("profit").textContent=money(balance);
-$("net").textContent=money(balance);
-$("count").textContent=transactions.length;
-$("profit").className="amount "+(balance>=0?"green":"red");
-$("net").className="amount "+(balance>=0?"green":"red");
-$("list").innerHTML="";
-if(!transactions.length){$("list").innerHTML='<tr><td colspan="5" class="empty">لا توجد معاملات حتى الآن</td></tr>';return}
-[...transactions].reverse().forEach(t=>{
-let tr=document.createElement("tr");
-let cells=[t.description,t.type==="income"?"إيراد":"مصروف",t.date,money(t.amount)];
-cells.forEach((v,i)=>{let td=document.createElement("td");td.textContent=v;if(i===3)td.style.color=t.type==="income"?"var(--green)":"var(--red)";tr.appendChild(td)});
-let td=document.createElement("td"),btn=document.createElement("button");
-btn.className="delete";btn.textContent="حذف";
-btn.onclick=()=>{if(confirm("حذف هذه المعاملة؟")){transactions=transactions.filter(x=>x.id!==t.id);save()}};
-td.appendChild(btn);tr.appendChild(td);$("list").appendChild(tr);
-});
+let inc=0,exp=0;for(const t of transactions){if(t.type==="income")inc+=Number(t.amount);else exp+=Number(t.amount)}
+const bal=inc-exp;$("balance").textContent=money(bal);$("balance").style.color=bal>=0?"#fff":"#ff9aaa";$("income").textContent=money(inc);$("expenses").textContent=money(exp);$("txCount").textContent=transactions.length+" عملية مسجلة";
+const query=$("search").value.trim().toLocaleLowerCase();const filtered=[...transactions].filter(t=>(t.description||"").toLocaleLowerCase().includes(query)||String(t.date||"").includes(query)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+$("visibleCount").textContent=filtered.length+" عملية";$("list").replaceChildren();
+if(!filtered.length){const d=document.createElement("div");d.className="empty";d.textContent=transactions.length?"لا توجد نتائج مطابقة":"لسه مفيش معاملات — أضف أول معاملة";$("list").append(d)}
+for(const t of filtered){const row=document.createElement("div");row.className="tx";const ico=document.createElement("div");ico.className="tx-icon";ico.textContent=t.type==="income"?"↙":"↗";const main=document.createElement("div");main.className="tx-main";const title=document.createElement("div");title.className="tx-title";title.textContent=t.description||"بدون وصف";const date=document.createElement("div");date.className="tx-date";date.textContent=t.date||"";main.append(title,date);const side=document.createElement("div");side.className="tx-side";const amount=document.createElement("div");amount.className="tx-amount "+(t.type==="income"?"income":"expense");amount.textContent=(t.type==="income"?"+":"−")+money(Number(t.amount));const del=document.createElement("button");del.className="tx-delete";del.textContent="حذف";del.onclick=()=>{if(confirm("تحذف المعاملة دي؟")){transactions=transactions.filter(x=>x.id!==t.id);save()}};side.append(amount,del);row.append(ico,main,side);$("list").append(row)}
+drawChart();
 }
-$("transactionForm").onsubmit=e=>{
-e.preventDefault();
-let amount=Number($("amount").value);
-if(!Number.isFinite(amount)||amount<=0)return alert("أدخل مبلغًا صحيحًا");
-transactions.push({id:crypto.randomUUID(),type:$("type").value,description:$("description").value.trim(),amount,date:$("date").value});
-save();e.target.reset();$("date").value=new Date().toISOString().slice(0,10);
-};
-$("clear").onclick=()=>{if(confirm("هل أنت متأكد من مسح كل المعاملات؟")){transactions=[];save()}};
-$("export").onclick=()=>{
-let rows=[["Description","Type","Date","Amount"],...transactions.map(t=>[t.description,t.type,t.date,t.amount])];
-let csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
-let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="YT-Finance.csv";a.click();URL.revokeObjectURL(a.href);
-};
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
-render();
+function drawChart(){
+const canvas=$("financeChart"),rect=canvas.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1),w=Math.max(250,rect.width),h=Math.max(150,rect.height);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+const now=new Date(),months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),label:new Intl.DateTimeFormat("ar-EG",{month:"short"}).format(d),income:0,expense:0})}
+transactions.forEach(t=>{const m=months.find(x=>x.key===String(t.date||"").slice(0,7));if(m)m[t.type]+=Number(t.amount)});
+const max=Math.max(1,...months.flatMap(m=>[m.income,m.expense])),left=8,right=8,top=14,bottom=29,chartH=h-top-bottom,chartW=w-left-right;
+c.font="10px system-ui";c.textAlign="right";c.fillStyle="#7890aa";for(let i=0;i<3;i++){const y=top+chartH*i/2;c.strokeStyle="#ffffff12";c.beginPath();c.moveTo(left,y);c.lineTo(w-right,y);c.stroke()}
+const group=chartW/6,bw=Math.min(15,group*.25);months.forEach((m,i)=>{const cx=left+group*(i+.5);const ih=m.income/max*(chartH-4),eh=m.expense/max*(chartH-4);c.fillStyle="#27d7a0";c.beginPath();c.roundRect(cx-bw-2,top+chartH-ih,bw,ih,4);c.fill();c.fillStyle="#ff6378";c.beginPath();c.roundRect(cx+2,top+chartH-eh,bw,eh,4);c.fill();c.fillStyle="#8fa3bd";c.textAlign="center";c.fillText(m.label,cx,h-8)});
+}
+$("transactionForm").addEventListener("submit",e=>{e.preventDefault();const amount=Number($("amount").value),description=$("description").value.trim(),date=$("date").value;if(!Number.isFinite(amount)||amount<=0||!description||!date){alert("راجع البيانات المدخلة");return}transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),type:$("type").value,description,amount,date});save();e.target.reset();$("date").value=localDate();$("search").value="";});
+$("search").addEventListener("input",render);
+$("clear").onclick=()=>{if(confirm("متأكد إنك عايز تمسح كل البيانات؟ يفضّل تصدير نسخة احتياطية الأول.")){transactions=[];save()}};
+function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$("export").onclick=()=>{const rows=[["Description","Type","Date","Amount"],...transactions.map(t=>[t.description,t.type,t.date,t.amount])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");download("YT-Finance.csv",csv,"text/csv;charset=utf-8")};
+$("backup").onclick=()=>download("YT-Finance-backup.json",JSON.stringify({version:1,exportedAt:new Date().toISOString(),transactions},null,2),"application/json");
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawChart,120)});render();
 </script>
-</body>
-</html>
+</body></html>
