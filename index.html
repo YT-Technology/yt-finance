@@ -29,9 +29,9 @@
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#04090f; --bg2:#071120; --card:#0a1626; --card2:#0d1c31;
+      --bg:#02060c; --bg2:#04101e; --card:#081423; --card2:#0c1d33;
       --ink:#eaf2fd; --muted:#8fa6c2; --line:#1a2c46;
-      --blue:#1e90ff; --cyan:#22d3ee;
+      --blue:#159bff; --cyan:#00e0ff;
       --green:#2fd08c; --green-bg:#0c2b20; --red:#ff6b6f; --red-bg:#33161a;
       --amber:#f5b04c; --amber-bg:#33230c;
       --hero1:#081c38; --hero2:#0b5fc4;
@@ -48,9 +48,9 @@
     --shadow:0 10px 30px rgba(11,42,82,.10);
   }
   :root[data-theme="dark"]{
-    --bg:#04090f; --bg2:#071120; --card:#0a1626; --card2:#0d1c31;
+    --bg:#02060c; --bg2:#04101e; --card:#081423; --card2:#0c1d33;
     --ink:#eaf2fd; --muted:#8fa6c2; --line:#1a2c46;
-    --blue:#1e90ff; --cyan:#22d3ee;
+    --blue:#159bff; --cyan:#00e0ff;
     --green:#2fd08c; --green-bg:#0c2b20; --red:#ff6b6f; --red-bg:#33161a;
     --amber:#f5b04c; --amber-bg:#33230c;
     --hero1:#081c38; --hero2:#0b5fc4;
@@ -247,6 +247,45 @@
   .inline-form input{flex:1; min-width:0}
   .inline-form .btn{flex:none}
 
+
+  /* report & tools */
+  #reportCard,#toolsCard{margin-top:16px}
+  .chart.compact .bar{width:11px}
+  .chart.compact .bars{gap:3px}
+  .report-grid{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:center}
+  .score-box{text-align:center}
+  .score-ring-wrap{position:relative;width:150px;height:150px;margin:0 auto}
+  .score-ring-wrap svg{transform:rotate(-90deg)}
+  .score-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .score-value{font-size:2.1rem;font-weight:800;line-height:1.1}
+  .score-label{font-weight:900;color:var(--muted);font-size:.9rem}
+  .score-note{color:var(--muted);font-weight:700;font-size:.83rem;margin-top:10px;line-height:1.7}
+  .report-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tool{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .tool h3{margin:0 0 4px;font-size:1.02rem;font-weight:900;display:flex;align-items:center;gap:8px}
+  .tool h3 .h-ic{color:var(--blue);display:grid;place-items:center}
+  .tool p{margin:0 0 13px;color:var(--muted);font-weight:700;font-size:.86rem;line-height:1.7}
+  .tool-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tool-fields.one{grid-template-columns:1fr}
+  .tool label{display:block;font-weight:800;font-size:.82rem;margin-bottom:6px;color:var(--muted)}
+  .tool .text-input{background:var(--card)}
+  .tool-result{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+  .tool-result .big{font-size:1.45rem;font-weight:800;color:var(--blue);line-height:1.3}
+  .tool-rows{display:grid;gap:5px;margin-top:6px}
+  .tool-rows div{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:.9rem;color:var(--muted)}
+  .tool-rows b{color:var(--ink)}
+  .tool-sub{color:var(--muted);font-weight:700;font-size:.82rem;margin-top:5px}
+  @media (max-width:820px){
+    .report-grid{grid-template-columns:1fr}
+    .tools-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .report-stats{grid-template-columns:1fr}
+    .chart.compact .bar{width:7px}
+    .tool-fields{grid-template-columns:1fr 1fr}
+  }
+
   /* ledger */
   #ledgerCard{margin-top:16px}
   .filters{display:flex; gap:9px; flex-wrap:wrap; align-items:center}
@@ -422,7 +461,11 @@
         <div class="legend">
           <span class="li-in"><i></i>الإيرادات</span>
           <span class="li-out"><i></i>المصروفات</span>
-          <span>آخر 6 شهور</span>
+          <span id="chartRangeLabel">آخر 6 شهور</span>
+        </div>
+        <div class="filter-chips" id="chartPeriod" role="group" aria-label="فترة الرسم">
+          <button type="button" data-months="6" class="sel" aria-pressed="true">6 شهور</button>
+          <button type="button" data-months="12" aria-pressed="false">سنة</button>
         </div>
       </div>
       <div class="chart" id="chart"></div>
@@ -537,6 +580,139 @@
     </section>
   </div>
 
+
+  <!-- ===== Monthly report ===== -->
+  <section class="card" id="reportCard" aria-label="تقرير الشهر">
+    <div class="card-head">
+      <h2><span class="h-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V6a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 15l2.5-3 2 2L16 9"/></svg></span>تقرير الشهر والتوقّع</h2>
+      <span class="card-note">بيتحسب لحظيًا من معاملاتك</span>
+    </div>
+    <div class="report-grid">
+      <div class="score-box">
+        <div class="score-ring-wrap">
+          <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+            <circle cx="75" cy="75" r="64" fill="none" stroke="var(--line)" stroke-width="13"/>
+            <circle id="scoreRing" cx="75" cy="75" r="64" fill="none" stroke="var(--blue)" stroke-width="13"
+              stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="402.1"
+              style="transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1)"/>
+          </svg>
+          <div class="score-center">
+            <div class="score-value num" id="scoreValue">—</div>
+            <div class="score-label" id="scoreLabel">مؤشر الصحة المالية</div>
+          </div>
+        </div>
+        <div class="score-note" id="scoreNote">سجّل إيرادات ومصروفات الشهر وهيظهر مؤشرك هنا.</div>
+      </div>
+      <div class="report-stats">
+        <div class="insight">
+          <div class="insight-label">المصروفات المتوقعة لآخر الشهر</div>
+          <div class="insight-value num"><span dir="ltr" id="repForecast">0</span> ج.م</div>
+          <div class="insight-sub" id="repForecastSub">حسب متوسط صرفك اليومي الحالي</div>
+        </div>
+        <div class="insight">
+          <div class="insight-label">الصافي المتوقع لآخر الشهر</div>
+          <div class="insight-value num" id="repNet">—</div>
+          <div class="insight-sub">لو ما دخلش إيراد جديد وكملت بنفس الصرف</div>
+        </div>
+        <div class="insight">
+          <div class="insight-label">أكبر مصروف منفرد هذا الشهر</div>
+          <div class="insight-value num" id="repLargest">—</div>
+          <div class="insight-sub" id="repLargestSub">لا توجد مصروفات بعد</div>
+        </div>
+        <div class="insight">
+          <div class="insight-label">عمليات الشهر</div>
+          <div class="insight-value num"><span dir="ltr" id="repCount">0</span> عملية</div>
+          <div class="insight-sub" id="repAvgSub">متوسط المصروف الواحد: 0 ج.م</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Finance tools ===== -->
+  <section class="card" id="toolsCard" aria-label="أدوات مالية">
+    <div class="card-head">
+      <h2><span class="h-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>أدوات مالية سريعة</h2>
+      <span class="card-note">نتائج فورية وانت بتكتب</span>
+    </div>
+    <div class="tools-grid">
+
+      <div class="tool">
+        <h3><span class="h-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 2.5A9 9 0 0 1 21.5 9H15z"/></svg></span>تقسيم الدخل 50 / 30 / 20</h3>
+        <p>قاعدة بسيطة: نص دخلك للأساسيات، 30% للرفاهية، و20% للادخار والاستثمار.</p>
+        <div class="tool-fields one">
+          <div><label for="tIncome">دخلك الشهري (ج.م)</label>
+          <input class="text-input num" id="tIncome" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 10000" /></div>
+        </div>
+        <div class="tool-result"><div class="tool-rows">
+          <div><span>الأساسيات 50%</span><b class="num"><span dir="ltr" id="tNeeds">—</span> ج.م</b></div>
+          <div><span>الرفاهية 30%</span><b class="num"><span dir="ltr" id="tWants">—</span> ج.م</b></div>
+          <div><span>الادخار 20%</span><b class="num" style="color:var(--green)"><span dir="ltr" id="tSave">—</span> ج.م</b></div>
+        </div></div>
+      </div>
+
+      <div class="tool">
+        <h3><span class="h-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></span>حاسبة الوصول لهدفك</h3>
+        <p>اكتب تمن الحاجة اللي عايزها والمدة، وهنحسب لك تحوّش كام كل شهر بعد رصيدك الحالي.</p>
+        <div class="tool-fields">
+          <div><label for="tGoalTarget">المبلغ المستهدف (ج.م)</label>
+          <input class="text-input num" id="tGoalTarget" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 30000" /></div>
+          <div><label for="tGoalMonths">المدة (شهور)</label>
+          <input class="text-input num" id="tGoalMonths" type="number" inputmode="numeric" min="1" step="1" placeholder="مثال: 10" /></div>
+        </div>
+        <div class="tool-result">
+          <div class="big num"><span dir="ltr" id="tGoalMonthly">—</span> ج.م <small style="font-size:.85rem;color:var(--muted)">/ شهر</small></div>
+          <div class="tool-sub" id="tGoalSub">اكتب الهدف والمدة عشان نحسبها لك.</div>
+        </div>
+      </div>
+
+      <div class="tool">
+        <h3><span class="h-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg></span>حاسبة التقسيط</h3>
+        <p>اعرف القسط الشهري وإجمالي اللي هتدفعه قبل ما تشتري أي حاجة بالتقسيط.</p>
+        <div class="tool-fields">
+          <div><label for="tPrice">سعر المنتج (ج.م)</label>
+          <input class="text-input num" id="tPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 20000" /></div>
+          <div><label for="tDown">المقدم (ج.م)</label>
+          <input class="text-input num" id="tDown" type="number" inputmode="decimal" min="0" step="any" placeholder="0" /></div>
+          <div><label for="tMonths">عدد الشهور</label>
+          <input class="text-input num" id="tMonths" type="number" inputmode="numeric" min="1" step="1" placeholder="مثال: 12" /></div>
+          <div><label for="tRate">الفائدة السنوية %</label>
+          <input class="text-input num" id="tRate" type="number" inputmode="decimal" min="0" step="any" placeholder="0 لو بدون فوائد" /></div>
+        </div>
+        <div class="tool-result">
+          <div class="big num"><span dir="ltr" id="tMonthly">—</span> ج.م <small style="font-size:.85rem;color:var(--muted)">/ شهر</small></div>
+          <div class="tool-rows">
+            <div><span>إجمالي المدفوع</span><b class="num"><span dir="ltr" id="tTotal">—</span> ج.م</b></div>
+            <div><span>الزيادة عن السعر الكاش</span><b class="num"><span dir="ltr" id="tExtra">—</span> ج.م</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool">
+        <h3><span class="h-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4"/><path d="M3 8h13"/><path d="M17 12l4 4-4 4"/><path d="M21 16H8"/></svg></span>محوّل عملات بسعرك</h3>
+        <p>اكتب سعر الصرف اللي معاك النهاردة، وحوّل أي مبلغ للجنيه فورًا.</p>
+        <div class="tool-fields">
+          <div><label for="tFxAmount">المبلغ</label>
+          <input class="text-input num" id="tFxAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 100" /></div>
+          <div><label for="tFxCur">العملة</label>
+          <select class="text-input" id="tFxCur">
+            <option value="دولار">دولار أمريكي</option>
+            <option value="يورو">يورو</option>
+            <option value="ريال">ريال سعودي</option>
+            <option value="درهم">درهم إماراتي</option>
+            <option value="جنيه إسترليني">جنيه إسترليني</option>
+          </select></div>
+          <div><label for="tFxRate">سعر العملة بالجنيه</label>
+          <input class="text-input num" id="tFxRate" type="number" inputmode="decimal" min="0" step="any" placeholder="اكتب سعر اليوم" /></div>
+        </div>
+        <div class="tool-result">
+          <div class="big num"><span dir="ltr" id="tFxResult">—</span> ج.م</div>
+          <div class="tool-sub" id="tFxSub">اكتب المبلغ وسعر الصرف عشان تظهر النتيجة.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- ===== Ledger ===== -->
   <section class="card" id="ledgerCard" aria-label="سجل المعاملات">
     <div class="card-head">
@@ -611,6 +787,7 @@
     type: "out",
     category: CATS.out[0].name,
     editingId: null,
+    chartMonths: 6,
     filter: "all",
     month: "all",
     query: ""
@@ -686,7 +863,7 @@
 
   function renderChart(){
     var now = new Date(), months = [];
-    for (var i = 5; i >= 0; i--){
+    for (var i = state.chartMonths - 1; i >= 0; i--){
       var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
       var key = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0");
       var t = totals(monthTxs(key));
@@ -710,6 +887,8 @@
       "</div>";
     }).join("");
     if (!max) html += "<div class=\"chart-empty\">لسه مفيش حركة مسجلة — أول معاملة هتظهر هنا على طول</div>";
+    $("chart").className = "chart" + (state.chartMonths === 12 ? " compact" : "");
+    $("chartRangeLabel").textContent = state.chartMonths === 12 ? "آخر 12 شهر" : "آخر 6 شهور";
     $("chart").innerHTML = html;
   }
 
@@ -887,6 +1066,9 @@
         "</div>" +
         "<div class=\"tx-amt num " + t.type + "\"><span dir=\"ltr\">" + (t.type === "in" ? "+" : "−") + fmt(t.amount) + "</span> ج.م</div>" +
         "<div class=\"tx-actions\">" +
+          "<button type=\"button\" data-dup=\"" + t.id + "\" aria-label=\"تكرار المعاملة بتاريخ اليوم\" title=\"تكرار بتاريخ اليوم\">" +
+            "<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2.5\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>" +
+          "</button>" +
           "<button type=\"button\" data-edit=\"" + t.id + "\" aria-label=\"تعديل المعاملة\">" +
             "<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16.5 4.5l3 3L8 19l-4 1 1-4z\"/></svg>" +
           "</button>" +
@@ -914,9 +1096,131 @@
     state.month = sel.value;
   }
 
+
+  function renderReport(){
+    var mon = monthTxs(thisMonthKey());
+    var t = totals(mon);
+    var now = new Date();
+    var daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+    var forecast = t.exp / now.getDate() * daysInMonth;
+    $("repForecast").textContent = fmt(forecast);
+    var netEl = $("repNet");
+    if (mon.length){
+      var pNet = t.inc - forecast;
+      netEl.innerHTML = "<span dir=\"ltr\">" + (pNet > 0 ? "+" : "") + fmt(pNet) + "</span> ج.م";
+      netEl.style.color = pNet >= 0 ? "var(--green)" : "var(--red)";
+    } else { netEl.textContent = "—"; netEl.style.color = ""; }
+    var largest = null, expCount = 0;
+    mon.forEach(function(x){
+      if (x.type === "out"){ expCount++; if (!largest || x.amount > largest.amount) largest = x; }
+    });
+    if (largest){
+      $("repLargest").innerHTML = "<span dir=\"ltr\">" + fmt(largest.amount) + "</span> ج.م";
+      $("repLargestSub").textContent = (largest.desc || largest.category) + " • " + largest.category;
+    } else {
+      $("repLargest").textContent = "—";
+      $("repLargestSub").textContent = "لا توجد مصروفات بعد";
+    }
+    $("repCount").textContent = mon.length;
+    $("repAvgSub").textContent = "متوسط المصروف الواحد: " +
+      fmt(expCount ? t.exp / expCount : 0) + " ج.م";
+
+    var ring = $("scoreRing"), val = $("scoreValue"),
+        label = $("scoreLabel"), note = $("scoreNote");
+    if (!mon.length || (t.inc === 0 && t.exp === 0)){
+      val.textContent = "—"; label.textContent = "مؤشر الصحة المالية";
+      note.textContent = "سجّل إيرادات ومصروفات الشهر وهيظهر مؤشرك هنا.";
+      ring.style.strokeDashoffset = "402.1";
+      return;
+    }
+    var saveRate = t.inc > 0 ? t.net / t.inc : -1;
+    var score = 50 + Math.max(-0.5, Math.min(0.5, saveRate)) * 80;
+    if (state.budget){
+      score += t.exp <= state.budget ? 10
+        : -Math.min(20, (t.exp / state.budget - 1) * 40);
+    }
+    score = Math.max(0, Math.min(100, Math.round(score)));
+    var word = score >= 80 ? "ممتاز" : score >= 60 ? "جيد" :
+               score >= 40 ? "يحتاج انتباه" : "خطر";
+    var color = score >= 80 ? "var(--green)" : score >= 60 ? "var(--blue)" :
+                score >= 40 ? "var(--amber)" : "var(--red)";
+    val.textContent = score;
+    val.style.color = color;
+    label.textContent = "مؤشر الصحة المالية: " + word;
+    ring.style.stroke = color;
+    ring.style.strokeDashoffset = String(402.1 * (1 - score / 100));
+    note.textContent = t.inc > 0
+      ? "نسبة ادخارك الشهر ده " + Math.round(saveRate * 100) + "%" +
+        (state.budget ? (t.exp <= state.budget ? " ولسه جوه ميزانيتك." : " وعدّيت ميزانيتك.") : ". حدّد ميزانية عشان المؤشر يبقى أدق.")
+      : "مفيش إيرادات مسجلة الشهر ده، فالمؤشر منخفض. سجّل دخلك عشان يتحسب صح.";
+  }
+
+  function numVal(id){ var v = parseFloat($(id).value); return v > 0 ? v : 0; }
+  function computeTools(){
+    var income = numVal("tIncome");
+    $("tNeeds").textContent = income ? fmt(income * 0.5) : "—";
+    $("tWants").textContent = income ? fmt(income * 0.3) : "—";
+    $("tSave").textContent = income ? fmt(income * 0.2) : "—";
+
+    var target = numVal("tGoalTarget"), months = Math.floor(numVal("tGoalMonths"));
+    var balance = Math.max(0, totals(state.txs).net);
+    if (target && months){
+      var need = Math.max(0, target - balance);
+      $("tGoalMonthly").textContent = fmt(need / months);
+      $("tGoalSub").textContent = need === 0
+        ? "رصيدك الحالي مكفّي الهدف أصلًا، مبروك!"
+        : "فاضل لك " + fmt(need) + " ج.م بعد رصيدك الحالي (" + fmt(balance) + " ج.م) على " + months + " شهر.";
+    } else {
+      $("tGoalMonthly").textContent = "—";
+      $("tGoalSub").textContent = "اكتب الهدف والمدة عشان نحسبها لك.";
+    }
+
+    var price = numVal("tPrice"), down = Math.min(numVal("tDown"), price),
+        n = Math.floor(numVal("tMonths")), rate = numVal("tRate");
+    if (price && n){
+      var principal = price - down, r = rate / 100 / 12;
+      var monthly = principal === 0 ? 0
+        : r === 0 ? principal / n
+        : principal * r / (1 - Math.pow(1 + r, -n));
+      var totalPaid = down + monthly * n;
+      $("tMonthly").textContent = fmt(monthly);
+      $("tTotal").textContent = fmt(totalPaid);
+      $("tExtra").textContent = fmt(Math.max(0, totalPaid - price));
+    } else {
+      $("tMonthly").textContent = "—";
+      $("tTotal").textContent = "—";
+      $("tExtra").textContent = "—";
+    }
+
+    var fxAmt = numVal("tFxAmount"), fxRate = numVal("tFxRate");
+    if (fxAmt && fxRate){
+      $("tFxResult").textContent = fmt(fxAmt * fxRate);
+      $("tFxSub").textContent = fmt(fxAmt) + " " + $("tFxCur").value +
+        " × " + fmt(fxRate, 2) + " ج.م";
+    } else {
+      $("tFxResult").textContent = "—";
+      $("tFxSub").textContent = "اكتب المبلغ وسعر الصرف عشان تظهر النتيجة.";
+    }
+  }
+  ["tIncome","tGoalTarget","tGoalMonths","tPrice","tDown","tMonths","tRate","tFxAmount","tFxRate"]
+    .forEach(function(id){ $(id).addEventListener("input", computeTools); });
+  $("tFxCur").addEventListener("change", computeTools);
+
+  document.querySelectorAll("#chartPeriod button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#chartPeriod button").forEach(function(b){
+        b.classList.remove("sel"); b.setAttribute("aria-pressed","false");
+      });
+      btn.classList.add("sel"); btn.setAttribute("aria-pressed","true");
+      state.chartMonths = +btn.getAttribute("data-months");
+      renderChart();
+    });
+  });
+
   function renderAll(){
     renderHero(); renderChart(); renderInsights(); renderCats();
-    renderBudget(); renderGoal(); renderMonthOptions(); renderLedger();
+    renderBudget(); renderGoal(); renderReport(); computeTools();
+    renderMonthOptions(); renderLedger();
   }
 
   /* ---------- form ---------- */
@@ -1009,6 +1313,22 @@
   });
 
   $("ledgerBody").addEventListener("click", function(e){
+    var dupBtn = e.target.closest("[data-dup]");
+    if (dupBtn){
+      var src = state.txs.find(function(t){ return t.id === +dupBtn.getAttribute("data-dup"); });
+      if (!src) return;
+      var copy = Object.assign({}, src, {
+        id: Date.now() * 1000 + Math.floor(Math.random() * 1000),
+        date: todayISO()
+      });
+      state.txs.push(copy);
+      renderAll();
+      toast("اتكررت المعاملة بتاريخ اليوم", function(){
+        state.txs = state.txs.filter(function(t){ return t.id !== copy.id; });
+        renderAll();
+      });
+      return;
+    }
     var editBtn = e.target.closest("[data-edit]");
     var delBtn = e.target.closest("[data-del]");
     if (editBtn){
@@ -1171,7 +1491,7 @@
     var next = current === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", next === "dark" ? "#04090f" : "#eef2f8");
+    if (meta) meta.setAttribute("content", next === "dark" ? "#02060c" : "#eef2f8");
   });
   $("fab").addEventListener("click", function(){
     $("formCard").scrollIntoView({behavior:"smooth", block:"start"});
