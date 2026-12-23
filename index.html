@@ -4,13 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJZVCBGaW5hbmNlIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iOTYiIHkyPSI5NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMwYjdiZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWIzZGYwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyNCIgZmlsbD0iIzA1MGIxNiIvPgogIDxyZWN0IHg9IjEuNSIgeT0iMS41IiB3aWR0aD0iOTMiIGhlaWdodD0iOTMiIHJ4PSIyMi41IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMyIvPgogIDwhLS0gWSAtLT4KICA8cGF0aCBkPSJNMjIgMjYgTDM2IDQ0IEw1MCAyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zNiA0NCBWNjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIFQgLS0+CiAgPHBhdGggZD0iTTU2IDI4IEg3OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik02NyAyOCBWNjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIHJpc2luZyB0aWNrIC0tPgogIDxjaXJjbGUgY3g9Ijc4IiBjeT0iNjgiIHI9IjQuNSIgZmlsbD0iIzJmZDA4YyIvPgo8L3N2Zz4K" />
+<meta name="description" content="YT Finance — تتبّع إيراداتك ومصروفاتك وميزانيتك وهدف ادخارك في مكان واحد." />
+<meta name="theme-color" content="#050b16" />
 <title>YT Finance — إدارة أموالك</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Manrope:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
-  button, select, input { min-height: 2.5rem; font: inherit; }
+  button, select, input, textarea { min-height: 2.5rem; font-family: inherit; font-size: inherit; }
+  input::placeholder { font-family: "Cairo", system-ui, sans-serif; font-weight: 600; opacity: .75; }
+  ::selection { background: var(--blue); color: #fff; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
   :root{
@@ -57,14 +61,15 @@
   html{scroll-behavior:smooth}
   body{
     margin:0; color:var(--ink);
-    font-family:"Cairo",system-ui,sans-serif;
+    font-family:"Cairo","Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; line-height:1.55;
     background:
       radial-gradient(900px 480px at 85% -10%, color-mix(in srgb, var(--blue) 16%, transparent), transparent 60%),
       radial-gradient(700px 420px at 0% 0%, color-mix(in srgb, var(--cyan) 12%, transparent), transparent 55%),
       linear-gradient(180deg,var(--bg2),var(--bg) 320px);
     min-height:100vh;
   }
-  .num{font-family:"Sora","Cairo",sans-serif; font-variant-numeric:tabular-nums; letter-spacing:.01em}
+  .num{font-family:"Sora","Manrope","Cairo",sans-serif; font-variant-numeric:tabular-nums; letter-spacing:.01em}
   button{cursor:pointer; color:inherit}
   button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent); outline-offset:2px}
   svg{display:block}
@@ -76,12 +81,11 @@
     display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
   }
   .brand{display:flex; align-items:center; gap:11px}
-  .brand-mark{
-    width:42px; height:42px; border-radius:13px; display:grid; place-items:center; color:#fff;
-    background:linear-gradient(140deg,var(--cyan),var(--blue) 60%,#5b3df0);
-    box-shadow:0 8px 20px color-mix(in srgb,var(--blue) 45%,transparent);
+  .brand-logo{
+    width:46px; height:46px; border-radius:14px; flex:none;
+    box-shadow:0 8px 22px color-mix(in srgb,var(--blue) 45%,transparent);
   }
-  .brand-name{font-family:"Sora",sans-serif; font-weight:800; font-size:1.15rem; letter-spacing:.06em; line-height:1.1}
+  .brand-name{font-family:"Manrope","Sora",sans-serif; font-weight:800; font-size:1.15rem; letter-spacing:.06em; line-height:1.1}
   .brand-name span{color:var(--blue)}
   .brand-sub{font-size:.8rem; color:var(--muted); font-weight:700}
   .top-actions{display:flex; gap:8px; flex-wrap:wrap}
@@ -188,7 +192,7 @@
   label.f-label:first-of-type{margin-top:0}
   .amount-wrap{position:relative}
   .amount-wrap input{
-    width:100%; font-family:"Sora",sans-serif; font-size:1.7rem; font-weight:800; text-align:center;
+    width:100%; font-family:"Sora","Manrope",sans-serif; font-size:1.7rem; font-weight:800; text-align:center;
     padding:12px 52px; border-radius:16px; border:1.5px solid var(--line);
     background:var(--card2); color:var(--ink);
   }
@@ -236,6 +240,10 @@
   .mini-stats{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:.87rem; font-weight:800; color:var(--muted)}
   .mini-stats b{color:var(--ink)}
   .inline-form{display:flex; gap:8px; margin-top:14px}
+  input[type="number"]{font-family:"Sora","Cairo",sans-serif; font-variant-numeric:tabular-nums}
+  input[type="number"]::placeholder{font-family:"Cairo",sans-serif}
+  .clear-link{background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.85rem;padding:6px 2px;min-height:2.25rem}
+  .clear-link:hover{color:var(--red)}
   .inline-form input{flex:1; min-width:0}
   .inline-form .btn{flex:none}
 
@@ -274,7 +282,7 @@
   .ledger-empty p{margin:0 auto; max-width:420px; font-weight:700; line-height:1.8}
 
   footer{margin-top:26px; text-align:center; color:var(--muted); font-weight:700; font-size:.85rem; line-height:2}
-  footer .en{font-family:"Sora",sans-serif; letter-spacing:.14em; font-size:.78rem}
+  footer .en{font-family:"Manrope","Sora",sans-serif; letter-spacing:.14em; font-size:.78rem}
 
   .fab{
     position:fixed; inset-inline:18px; z-index:40; display:none;
@@ -296,6 +304,7 @@
   .toast button{background:transparent; border:0; color:var(--cyan); font-weight:900; padding:4px 2px; min-height:2rem}
 
   @media (max-width:900px){
+    .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
     .hero{grid-template-columns:1fr}
     .stats{grid-template-columns:1fr 1fr; grid-template-rows:none}
     .grid{grid-template-columns:1fr; grid-template-areas:"form" "chart" "insights" "cats" "budget" "goal"}
@@ -323,6 +332,11 @@
     .tx-amt{font-size:.95rem}
     .tx-actions button{width:34px; height:38px}
   }
+  @media print{
+    .top-actions,.fab,.toast,#formCard,.filters,.tx-actions,.inline-form{display:none !important}
+    body{background:#fff} .card,.stat,.balance{box-shadow:none}
+    .wrap{padding-bottom:20px}
+  }
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important; scroll-behavior:auto !important}
   }
@@ -332,9 +346,7 @@
 
 <header class="topbar">
   <div class="brand">
-    <div class="brand-mark" aria-hidden="true">
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg>
-    </div>
+    <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJZVCBGaW5hbmNlIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iOTYiIHkyPSI5NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMwYjdiZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWIzZGYwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyNCIgZmlsbD0iIzA1MGIxNiIvPgogIDxyZWN0IHg9IjEuNSIgeT0iMS41IiB3aWR0aD0iOTMiIGhlaWdodD0iOTMiIHJ4PSIyMi41IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMyIvPgogIDwhLS0gWSAtLT4KICA8cGF0aCBkPSJNMjIgMjYgTDM2IDQ0IEw1MCAyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zNiA0NCBWNjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIFQgLS0+CiAgPHBhdGggZD0iTTU2IDI4IEg3OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik02NyAyOCBWNjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIHJpc2luZyB0aWNrIC0tPgogIDxjaXJjbGUgY3g9Ijc4IiBjeT0iNjgiIHI9IjQuNSIgZmlsbD0iIzJmZDA4YyIvPgo8L3N2Zz4K" alt="شعار YT Finance" width="46" height="46" />
     <div>
       <div class="brand-name" dir="ltr">YT <span>FINANCE</span></div>
       <div class="brand-sub">إدارة أموالك بذكاء</div>
@@ -423,11 +435,11 @@
       </div>
 
       <div class="type-toggle" role="group" aria-label="نوع المعاملة">
-        <button type="button" id="typeIn">
+        <button type="button" id="typeIn" aria-pressed="false">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
           إيراد
         </button>
-        <button type="button" id="typeOut">
+        <button type="button" id="typeOut" aria-pressed="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
           مصروف
         </button>
@@ -496,7 +508,7 @@
       </div>
       <div id="budgetBody"></div>
       <div class="inline-form">
-        <input class="text-input num" id="budgetInput" type="number" inputmode="decimal" min="0" step="any" placeholder="حدّد ميزانيتك الشهرية (ج.م)" dir="ltr" style="text-align:right" />
+        <input class="text-input" id="budgetInput" type="number" inputmode="decimal" min="0" step="any" placeholder="حدّد ميزانيتك الشهرية (ج.م)" aria-label="الميزانية الشهرية بالجنيه" />
         <button class="btn primary" id="budgetSetBtn" type="button">تعيين</button>
       </div>
     </section>
@@ -519,7 +531,7 @@
         <input class="text-input" id="goalNameInput" type="text" placeholder="اسم الهدف (مثال: موبايل جديد)" maxlength="40" />
       </div>
       <div class="inline-form">
-        <input class="text-input num" id="goalTargetInput" type="number" inputmode="decimal" min="0" step="any" placeholder="المبلغ المستهدف (ج.م)" dir="ltr" style="text-align:right" />
+        <input class="text-input" id="goalTargetInput" type="number" inputmode="decimal" min="0" step="any" placeholder="المبلغ المستهدف (ج.م)" aria-label="المبلغ المستهدف بالجنيه" />
         <button class="btn primary" id="goalSetBtn" type="button">تعيين الهدف</button>
       </div>
     </section>
@@ -537,9 +549,9 @@
         <input id="searchInput" type="search" placeholder="ابحث في معاملاتك…" aria-label="بحث في المعاملات" />
       </div>
       <div class="filter-chips" role="group" aria-label="فلترة حسب النوع">
-        <button type="button" data-filter="all" class="sel">الكل</button>
-        <button type="button" data-filter="in">إيرادات</button>
-        <button type="button" data-filter="out">مصروفات</button>
+        <button type="button" data-filter="all" class="sel" aria-pressed="true">الكل</button>
+        <button type="button" data-filter="in" aria-pressed="false">إيرادات</button>
+        <button type="button" data-filter="out" aria-pressed="false">مصروفات</button>
       </div>
       <select class="month-select" id="monthSelect" aria-label="فلترة حسب الشهر">
         <option value="all">كل الشهور</option>
@@ -656,7 +668,8 @@
   function renderHero(){
     var all = totals(state.txs);
     var mon = totals(monthTxs(thisMonthKey()));
-    $("balanceAmt").textContent = fmt(all.net, 2);
+    $("balanceAmt").textContent = fmt(Math.abs(all.net) < 0.005 ? 0 : all.net, 2);
+    $("balanceAmt").parentElement.style.color = all.net < 0 ? "#ffb3b5" : "";
     $("balanceSub").textContent = state.txs.length
       ? "صافي أموالك • " + state.txs.length + " عملية مسجلة"
       : "صافي أموالك • لا توجد عمليات بعد";
@@ -782,7 +795,11 @@
         (left >= 0
           ? "<span>المتبقي <b class=\"num\"><span dir=\"ltr\">" + fmt(left) + "</span> ج.م</b> • حوالي <b class=\"num\"><span dir=\"ltr\">" + fmt(left / daysLeft) + "</span> ج.م</b> في اليوم</span>"
           : "<span style=\"color:var(--red)\">تجاوزت الميزانية بـ <b class=\"num\"><span dir=\"ltr\">" + fmt(-left) + "</span> ج.م</b></span>") +
-      "</div>";
+      "</div>" +
+      "<button type=\"button\" class=\"clear-link\" id=\"budgetClearBtn\">إلغاء الميزانية</button>";
+    $("budgetClearBtn").addEventListener("click", function(){
+      state.budget = null; renderBudget(); toast("تم إلغاء الميزانية");
+    });
   }
 
   function renderGoal(){
@@ -804,7 +821,11 @@
         (left > 0
           ? "<span>فاضل <b class=\"num\"><span dir=\"ltr\">" + fmt(left) + "</span> ج.م</b></span>"
           : "<span style=\"color:var(--green)\">وصلت لهدفك، مبروك</span>") +
-      "</div>";
+      "</div>" +
+      "<button type=\"button\" class=\"clear-link\" id=\"goalClearBtn\">إلغاء الهدف</button>";
+    $("goalClearBtn").addEventListener("click", function(){
+      state.goal = null; renderGoal(); toast("تم إلغاء هدف الادخار");
+    });
   }
 
   function dayLabel(iso){
@@ -901,7 +922,8 @@
   /* ---------- form ---------- */
   function renderCatChips(){
     $("catChips").innerHTML = CATS[state.type].map(function(c){
-      return "<button type=\"button\" data-cat=\"" + esc(c.name) + "\" class=\"" +
+      return "<button type=\"button\" data-cat=\"" + esc(c.name) + "\" aria-pressed=\"" +
+        (state.category === c.name ? "true" : "false") + "\" class=\"" +
         (state.category === c.name ? "sel" : "") + "\">" +
         "<span class=\"cat-dot\" style=\"background:" + c.color + "\"></span>" + esc(c.name) + "</button>";
     }).join("");
@@ -912,6 +934,8 @@
       state.category = CATS[type][0].name;
     $("typeIn").className = type === "in" ? "active-in" : "";
     $("typeOut").className = type === "out" ? "active-out" : "";
+    $("typeIn").setAttribute("aria-pressed", type === "in" ? "true" : "false");
+    $("typeOut").setAttribute("aria-pressed", type === "out" ? "true" : "false");
     renderCatChips();
   }
   $("typeIn").addEventListener("click", function(){ setType("in"); });
@@ -962,7 +986,7 @@
       if (tx) Object.assign(tx, data);
       toast("تم تحديث المعاملة");
     } else {
-      data.id = Date.now() + Math.floor(Math.random() * 1000);
+      data.id = Date.now() * 1000 + Math.floor(Math.random() * 1000);
       state.txs.push(data);
       toast(data.type === "in" ? "تم تسجيل الإيراد" : "تم تسجيل المصروف");
     }
@@ -970,8 +994,18 @@
     renderAll();
   });
   $("cancelEditBtn").addEventListener("click", resetForm);
-  $("amountInput").addEventListener("keydown", function(e){
-    if (e.key === "Enter") $("submitBtn").click();
+  ["amountInput","descInput"].forEach(function(id){
+    $(id).addEventListener("keydown", function(e){
+      if (e.key === "Enter") $("submitBtn").click();
+    });
+  });
+  $("budgetInput").addEventListener("keydown", function(e){
+    if (e.key === "Enter") $("budgetSetBtn").click();
+  });
+  ["goalNameInput","goalTargetInput"].forEach(function(id){
+    $(id).addEventListener("keydown", function(e){
+      if (e.key === "Enter") $("goalSetBtn").click();
+    });
   });
 
   $("ledgerBody").addEventListener("click", function(e){
@@ -1014,8 +1048,10 @@
   });
   document.querySelectorAll("[data-filter]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      document.querySelectorAll("[data-filter]").forEach(function(b){ b.classList.remove("sel"); });
-      btn.classList.add("sel");
+      document.querySelectorAll("[data-filter]").forEach(function(b){
+        b.classList.remove("sel"); b.setAttribute("aria-pressed","false");
+      });
+      btn.classList.add("sel"); btn.setAttribute("aria-pressed","true");
       state.filter = btn.getAttribute("data-filter");
       renderLedger();
     });
@@ -1071,7 +1107,7 @@
       rows.push([t.date, t.type === "in" ? "إيراد" : "مصروف", t.category, t.desc || "",
                  (t.type === "in" ? "" : "-") + t.amount]);
     });
-    var csv = "﻿" + rows.map(function(r){
+    var csv = "\uFEFF" + rows.map(function(r){
       return r.map(function(c){ return "\"" + String(c).replace(/"/g, "\"\"") + "\""; }).join(",");
     }).join("\n");
     download("yt-finance-transactions.csv", csv, "text/csv;charset=utf-8");
@@ -1087,11 +1123,17 @@
         var data = JSON.parse(reader.result);
         var txs = Array.isArray(data) ? data : data.transactions;
         if (!Array.isArray(txs)) throw new Error("bad format");
+        var seenIds = {};
         state.txs = txs.filter(function(t){
-          return t && (t.type === "in" || t.type === "out") && +t.amount > 0 && t.date;
+          return t && (t.type === "in" || t.type === "out") && +t.amount > 0 &&
+            /^\d{4}-\d{2}-\d{2}$/.test(String(t.date).slice(0, 10)) &&
+            !isNaN(new Date(String(t.date).slice(0, 10) + "T00:00:00").getTime());
         }).map(function(t, i){
+          var id = +t.id || (Date.now() * 1000 + i);
+          while (seenIds[id]) id++;
+          seenIds[id] = true;
           return {
-            id: +t.id || (Date.now() + i),
+            id: id,
             type: t.type,
             amount: Math.round(+t.amount * 100) / 100,
             category: t.category || "أخرى",
@@ -1099,14 +1141,21 @@
             date: String(t.date).slice(0, 10)
           };
         });
-        if (data.budget) state.budget = +data.budget;
-        if (data.goal && data.goal.target) state.goal = data.goal;
+        state.budget = (+data.budget > 0) ? Math.round(+data.budget * 100) / 100 : null;
+        state.goal = (data.goal && +data.goal.target > 0)
+          ? {name: String(data.goal.name || "هدف الادخار").slice(0, 40),
+             target: Math.round(+data.goal.target * 100) / 100}
+          : null;
         resetForm();
         renderAll();
         toast("تم استيراد " + state.txs.length + " عملية بنجاح");
       } catch (err) {
         toast("الملف ده مش نسخة احتياطية صالحة من YT Finance");
       }
+      e.target.value = "";
+    };
+    reader.onerror = function(){
+      toast("معرفناش نقرأ الملف، جرّب تاني");
       e.target.value = "";
     };
     reader.readAsText(file);
@@ -1119,7 +1168,10 @@
     if (!current){
       current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
-    root.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+    var next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", next === "dark" ? "#04090f" : "#eef2f8");
   });
   $("fab").addEventListener("click", function(){
     $("formCard").scrollIntoView({behavior:"smooth", block:"start"});
