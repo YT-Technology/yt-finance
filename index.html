@@ -533,6 +533,28 @@
     *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
   }
 </style>
+<!-- yt-polish-v1 -->
+<style>
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button,a,input,select,textarea,label{touch-action:manipulation}
+:focus-visible{outline:2px solid #2dd4a7;outline-offset:2px}
+::selection{background:#2dd4a7;color:#02101c}
+img{max-width:100%}
+/* iOS 27 Liquid Glass: specular edge light on glass surfaces */
+.card,.glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06),inset 1px 0 0 rgba(255,255,255,.05),0 12px 32px rgba(0,0,0,.38)}
+.chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.05)}
+@media(hover:none){button:active,a:active{scale:.97}}
+.yt-net{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,220%);z-index:2147483000;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);padding:11px 18px;border-radius:999px;background:rgba(8,14,28,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid #2dd4a7;color:#eaf4ff;font-family:Cairo,system-ui,sans-serif;font-weight:700;font-size:14px;line-height:1.4;box-shadow:0 12px 34px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,.9,.25,1.15);pointer-events:none;text-align:center}
+.yt-net.on{transform:translate(-50%,0)}
+.yt-net svg{width:19px;height:19px;flex:none;color:#2dd4a7}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<!-- yt-i18n-v1 -->
+<script>(function(){try{var l=localStorage.getItem('yt-lang');
+if(l!=='ar'&&l!=='en')l=/^ar/i.test(navigator.language||'ar')?'ar':'en';
+document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+window.__ytLang=l;}catch(e){}})();</script>
 </head>
 <body>
 
@@ -1795,5 +1817,126 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+<script>
+/* yt-polish-v1: A12 performance + accessibility + offline state */
+(function(){"use strict";
+function ready(fn){if(document.readyState!=="loading")fn();else document.addEventListener("DOMContentLoaded",fn)}
+ready(function(){
+  try{
+    var imgs=document.images;
+    for(var i=0;i<imgs.length;i++){var im=imgs[i];
+      if(!im.getAttribute("decoding"))im.setAttribute("decoding","async");
+      if(i>1&&!im.getAttribute("loading")&&!im.getAttribute("fetchpriority"))im.setAttribute("loading","lazy");
+      if(!im.getAttribute("alt"))im.setAttribute("alt","");}
+    var links=document.querySelectorAll('a[target="_blank"]');
+    for(var j=0;j<links.length;j++){var r=links[j].getAttribute("rel")||"";
+      if(r.indexOf("noopener")<0)links[j].setAttribute("rel",(r+" noopener noreferrer").trim());}
+    var btns=document.querySelectorAll("button[title],a[title]");
+    for(var k=0;k<btns.length;k++){var b=btns[k];
+      if(!b.getAttribute("aria-label")&&!(b.textContent||"").trim())
+        b.setAttribute("aria-label",b.getAttribute("title"));}
+    if(window.matchMedia&&matchMedia("(max-width:640px)").matches){
+      var fields=document.querySelectorAll("input,textarea,select");
+      for(var m=0;m<fields.length;m++){var f=fields[m];
+        var fs=parseFloat(getComputedStyle(f).fontSize)||0;
+        if(fs>0&&fs<16)f.style.fontSize="16px";}}
+    var low=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3;
+    if(low){document.documentElement.classList.add("yt-lite");
+      var soften=function(){try{
+        var els=document.querySelectorAll("body *"),n=Math.min(els.length,900);
+        for(var q=0;q<n;q++){var el=els[q],cs=getComputedStyle(el);
+          var bf=cs.backdropFilter||cs.webkitBackdropFilter||"";
+          if(bf&&bf!=="none"&&bf.indexOf("blur")>=0){
+            el.style.backdropFilter="blur(6px) saturate(1.25)";
+            el.style.webkitBackdropFilter="blur(6px) saturate(1.25)";}}
+      }catch(e){}};
+      if(window.requestIdleCallback)requestIdleCallback(soften,{timeout:2500});
+      else setTimeout(soften,1200);}
+    var pill=document.createElement("div");
+    pill.className="yt-net";pill.setAttribute("role","status");pill.setAttribute("aria-live","polite");
+    pill.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.1" fill="currentColor" stroke="none"/><path d="M3 3l18 18"/></svg><span>مفيش نت دلوقتي — اللي محفوظ عندك شغال، والباقي هيرجع أول ما النت يرجع</span>';
+    document.body.appendChild(pill);
+    function net(){pill.classList.toggle("on",!navigator.onLine)}
+    window.addEventListener("offline",net);window.addEventListener("online",net);net();
+  }catch(e){}
+});
+})();
+</script>
+<!-- /yt-polish-v1 -->
+<style>
+.yt-lang-btn{position:fixed;inset-inline-end:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;background:rgba(8,14,28,.78);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid #2dd4a7;color:#eaf4ff;font-family:Cairo,system-ui,sans-serif;font-weight:800;font-size:14px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 30px rgba(0,0,0,.45)}
+.yt-lang-btn svg{width:17px;height:17px;color:#2dd4a7}
+.yt-lang-btn:active{scale:.95}
+</style><script>
+/* yt-i18n-v1: Arabic/English toggle (persisted, device default, RTL/LTR) */
+(function(){"use strict";
+var EN={"YT Finance — إدارة أموالك": "YT Finance — Manage your money", "إدارة أموالك بذكاء": "Manage your money smartly", "نسخة احتياطية": "Backup", "استيراد": "Import", "الرصيد الحالي": "Current balance", "صافي أموالك • لا توجد عمليات بعد": "Your net money • No transactions yet", "صافي الشهر:": "Month net:", "ج.م": "EGP", "نسبة الادخار: —": "Savings rate: —", "إجمالي الإيرادات": "Total income", "هذا الشهر: 0 ج.م": "This month: 0 EGP", "إجمالي المصروفات": "Total expenses", "حركة الأموال": "Money flow", "الإيرادات": "Income", "المصروفات": "Expenses", "آخر 6 شهور": "Last 6 months", "6 شهور": "6 months", "سنة": "Year", "إضافة معاملة": "Add transaction", "سجّل حركتك المالية": "Record your money movement", "إيراد": "Income", "مصروف": "Expense", "المبلغ": "Amount", "التصنيف": "Category", "وصف المعاملة": "Transaction description", "التاريخ": "Date", "إضافة المعاملة": "Add the transaction", "إلغاء التعديل": "Cancel editing", "تحليلات سريعة": "Quick analytics", "من بياناتك المسجلة": "From your recorded data", "أكبر بند مصروفات هذا الشهر": "Biggest expense category this month", "سجّل مصروفاتك لتظهر هنا": "Record your expenses to see them here", "متوسط الصرف اليومي": "Average daily spending", "حسب أيام الشهر المنقضية": "Based on the days passed this month", "مصروفات الشهر مقابل الماضي": "This month's expenses vs last month", "لا توجد بيانات كافية بعد": "Not enough data yet", "ميزانية الشهر": "Monthly budget", "تعيين": "Set", "توزيع مصروفات الشهر": "This month's expense breakdown", "هدف الادخار": "Savings goal", "تعيين الهدف": "Set the goal", "تقرير الشهر والتوقّع": "Monthly report and forecast", "بيتحسب لحظيًا من معاملاتك": "Calculated live from your transactions", "مؤشر الصحة المالية": "Financial health score", "سجّل إيرادات ومصروفات الشهر وهيظهر مؤشرك هنا.": "Record this month's income and expenses and your score will appear here.", "المصروفات المتوقعة لآخر الشهر": "Expected expenses by month end", "حسب متوسط صرفك اليومي الحالي": "Based on your current average daily spending", "الصافي المتوقع لآخر الشهر": "Expected net by month end", "لو ما دخلش إيراد جديد وكملت بنفس الصرف": "If no new income comes in and you keep spending the same", "أكبر مصروف منفرد هذا الشهر": "Biggest single expense this month", "لا توجد مصروفات بعد": "No expenses yet", "عمليات الشهر": "This month's transactions", "عملية": "transaction", "متوسط المصروف الواحد: 0 ج.م": "Average single expense: 0 EGP", "أدوات مالية سريعة": "Quick money tools", "نتائج فورية وانت بتكتب": "Instant results as you type", "تقسيم الدخل 50 / 30 / 20": "Income split 50 / 30 / 20", "قاعدة بسيطة: نص دخلك للأساسيات، 30% للرفاهية، و20% للادخار والاستثمار.": "A simple rule: half your income for essentials, 30% for wants, 20% for saving and investing.", "دخلك الشهري (ج.م)": "Your monthly income (EGP)", "الأساسيات 50%": "Essentials 50%", "الرفاهية 30%": "Wants 30%", "الادخار 20%": "Saving 20%", "حاسبة الوصول لهدفك": "Goal calculator", "اكتب تمن الحاجة اللي عايزها والمدة، وهنحسب لك تحوّش كام كل شهر بعد رصيدك الحالي.": "Write the price of what you want and the duration, and we calculate how much to save monthly after your current balance.", "المبلغ المستهدف (ج.م)": "Target amount (EGP)", "المدة (شهور)": "Duration (months)", "/ شهر": "/ month", "اكتب الهدف والمدة عشان نحسبها لك.": "Write the goal and duration so we can calculate it.", "حاسبة التقسيط": "Installment calculator", "اعرف القسط الشهري وإجمالي اللي هتدفعه قبل ما تشتري أي حاجة بالتقسيط.": "Know the monthly installment and the total you will pay before buying anything in installments.", "سعر المنتج (ج.م)": "Product price (EGP)", "المقدم (ج.م)": "Down payment (EGP)", "عدد الشهور": "Number of months", "الفائدة السنوية %": "Annual interest %", "إجمالي المدفوع": "Total paid", "الزيادة عن السعر الكاش": "Extra over the cash price", "محوّل عملات بسعرك": "Currency converter at your rate", "اكتب سعر الصرف اللي معاك النهاردة، وحوّل أي مبلغ للجنيه فورًا.": "Write today's exchange rate you have, and convert any amount to EGP instantly.", "العملة": "Currency", "دولار أمريكي": "US dollar", "يورو": "Euro", "ريال سعودي": "Saudi riyal", "درهم إماراتي": "UAE dirham", "جنيه إسترليني": "British pound", "سعر العملة بالجنيه": "Currency price in EGP", "اكتب المبلغ وسعر الصرف عشان تظهر النتيجة.": "Write the amount and exchange rate to see the result.", "سجل المعاملات": "Transaction history", "0 عملية": "0 transactions", "الكل": "All", "إيرادات": "Income", "مصروفات": "Expenses", "كل الشهور": "All months", "تصدير CSV": "Export CSV", "بياناتك بتفضل معاك: صدّر نسخة احتياطية من الزر اللي فوق، واستوردها في أي وقت عشان تكمل من مكان ما وقفت.": "Your data stays with you: export a backup from the button above, and import it anytime to continue where you left off.", "معاملة جديدة": "New transaction", "تراجع": "Undo", "تبديل الوضع الليلي والنهاري": "Switch dark and light mode", "ملخص الرصيد": "Balance summary", "فترة الرسم": "Chart period", "نوع المعاملة": "Transaction type", "مبالغ سريعة": "Quick amounts", "مثال: مرتب الشهر": "e.g. Monthly salary", "الميزانية الشهرية": "Monthly budget", "حدّد ميزانيتك الشهرية (ج.م)": "Set your monthly budget (EGP)", "الميزانية الشهرية بالجنيه": "Monthly budget in EGP", "توزيع المصروفات": "Expense breakdown", "اسم الهدف (مثال: موبايل جديد)": "Goal name (e.g. New phone)", "المبلغ المستهدف بالجنيه": "Target amount in EGP", "تقرير الشهر": "Monthly report", "أدوات مالية": "Money tools", "مثال: 10000": "e.g. 10000", "مثال: 30000": "e.g. 30000", "مثال: 10": "e.g. 10", "مثال: 20000": "e.g. 20000", "مثال: 12": "e.g. 12", "0 لو بدون فوائد": "0 if interest-free", "مثال: 100": "e.g. 100", "اكتب سعر اليوم": "Write today's rate", "ابحث في معاملاتك…": "Search your transactions…", "بحث في المعاملات": "Search transactions", "فلترة حسب النوع": "Filter by type", "فلترة حسب الشهر": "Filter by month", "مفيش نت دلوقتي — اللي محفوظ عندك شغال، والباقي هيرجع أول ما النت يرجع": "No internet right now — saved content still works, the rest returns with the connection"};
+var lang=window.__ytLang||"ar";
+var orig=new WeakMap(), attrOrig=new WeakMap();
+function norm(s){return s.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u2190-\u21FF\u2B00-\u2BFF]/gu,"").replace(/\s+/g," ").trim()}
+function trText(node){
+  if(!orig.has(node))orig.set(node,node.nodeValue);
+  var ar=orig.get(node);
+  if(lang==="ar"){if(node.nodeValue!==ar)node.nodeValue=ar;return}
+  var key=norm(ar);if(!key||!EN[key])return;
+  var lead=(ar.match(/^\s*/)||[""])[0],tail=(ar.match(/\s*$/)||[""])[0];
+  var v=lead+EN[key]+tail;
+  if(node.nodeValue!==v)node.nodeValue=v;
+}
+function trAttrs(el){
+  ["placeholder","title","aria-label"].forEach(function(a){
+    if(!el.hasAttribute||!el.hasAttribute(a))return;
+    var rec=attrOrig.get(el)||{};attrOrig.set(el,rec);
+    if(!(a in rec))rec[a]=el.getAttribute(a);
+    var ar=rec[a],key=norm(ar||"");
+    el.setAttribute(a,lang==="en"&&EN[key]?EN[key]:ar);
+  });
+}
+var busy=false;
+function translate(root){
+  if(busy)return;busy=true;
+  try{
+    var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+      var t=p.nodeName;
+      if(t==="SCRIPT"||t==="STYLE"||t==="TEXTAREA"||t==="CODE"||t==="PRE")return NodeFilter.FILTER_REJECT;
+      if(p.closest&&p.closest(".yt-lang-btn,.yt-net"))return NodeFilter.FILTER_REJECT;
+      return /[\u0600-\u06FF]/.test(n.nodeValue)||orig.has(n)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }});
+    var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(trText);
+    (root||document).querySelectorAll&& (root||document).querySelectorAll("[placeholder],[title],[aria-label]").forEach(trAttrs);
+    var tk=norm(document.title);
+    if(lang==="en"&&EN[tk])document.title=EN[tk];
+  }catch(e){}
+  busy=false;
+}
+function apply(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  btn.querySelector("span").textContent=lang==="ar"?"English":"العربية";
+  btn.setAttribute("aria-label",lang==="ar"?"Switch to English":"التبديل للعربية");
+  translate(document.body);
+}
+var btn=document.createElement("button");
+btn.className="yt-lang-btn";btn.type="button";
+btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span></span>';
+btn.addEventListener("click",function(){
+  lang=lang==="ar"?"en":"ar";window.__ytLang=lang;
+  try{localStorage.setItem("yt-lang",lang)}catch(e){}
+  apply();
+});
+function start(){
+  document.body.appendChild(btn);apply();
+  var t=null;
+  new MutationObserver(function(){if(lang!=="en")return;
+    clearTimeout(t);t=setTimeout(function(){translate(document.body)},120);
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+if(document.readyState!=="loading")start();
+else document.addEventListener("DOMContentLoaded",start);
+})();
+</script>
+<!-- /yt-i18n-v1 -->
 </body>
 </html>
