@@ -916,7 +916,8 @@ window.__ytLang=l;}catch(e){}})();</script>
   </section>
 
   <footer>
-    <div>بياناتك بتفضل معاك: صدّر نسخة احتياطية من الزر اللي فوق، واستوردها في أي وقت عشان تكمل من مكان ما وقفت.</div>
+    <div>بياناتك محفوظة على جهازك تلقائيًا وبتفضل موجودة لما ترجع. ولو عايز نسخة احتياطية إضافية، صدّرها من الزر اللي فوق واستوردها في أي وقت.</div>
+    <div><a href="https://yt-store.vercel.app/?app=finance" target="_blank" rel="noopener" style="color:inherit">كل تطبيقاتنا وتحديثاتها على YT Store</a></div>
     <div class="en" dir="ltr">YT FINANCE © 2026 — YT TECHNOLOGY</div>
   </footer>
 </main>
@@ -968,6 +969,17 @@ window.__ytLang=l;}catch(e){}})();</script>
     query: ""
   };
 
+  /* الحفظ المحلي: البيانات بتفضل على الجهاز بعد قفل الصفحة/التطبيق */
+  var FIN_KEY = "yt-finance-v1";
+  try {
+    var savedFin = JSON.parse(localStorage.getItem(FIN_KEY) || "null");
+    if (savedFin && Array.isArray(savedFin.txs)) {
+      state.txs = savedFin.txs; state.budget = savedFin.budget || null; state.goal = savedFin.goal || null;
+    }
+  } catch(e){}
+  function persistFin(){
+    try { localStorage.setItem(FIN_KEY, JSON.stringify({txs: state.txs, budget: state.budget, goal: state.goal})); } catch(e){}
+  }
   function $(id){ return document.getElementById(id); }
   function fmt(n, dec){
     var v = Math.round((+n || 0) * 100) / 100;
@@ -1393,6 +1405,7 @@ window.__ytLang=l;}catch(e){}})();</script>
   });
 
   function renderAll(){
+    persistFin();
     renderHero(); renderChart(); renderInsights(); renderCats();
     renderBudget(); renderGoal(); renderReport(); computeTools();
     renderMonthOptions(); renderLedger();
@@ -1788,8 +1801,8 @@ function fixText(node){
  node.parentNode.replaceChild(frag,node);
 }
 function fixAttrs(root){
- var els=root.querySelectorAll?root.querySelectorAll("[placeholder],[title],[aria-label]"):[];
- els.forEach(function(el){["placeholder","title","aria-label"].forEach(function(a){var v=el.getAttribute(a);if(v){var nv=v.replace(RE,"").replace(/\s{2,}/g," ").trim();if(nv!==v)el.setAttribute(a,nv)}})});
+ var els=root.querySelectorAll?root.querySelectorAll("[placeholder],[title],[aria-label],optgroup[label]"):[];
+ els.forEach(function(el){["placeholder","title","aria-label","label"].forEach(function(a){var v=el.getAttribute(a);if(v){var nv=v.replace(RE,"").replace(/\s{2,}/g," ").trim();if(nv!==v)el.setAttribute(a,nv)}})});
 }
 function walk(root){
  if(!root)return;
@@ -1870,26 +1883,64 @@ ready(function(){
 </style><script>
 /* yt-i18n-v1: Arabic/English toggle (persisted, device default, RTL/LTR) */
 (function(){"use strict";
-var EN={"YT Finance — إدارة أموالك": "YT Finance — Manage your money", "إدارة أموالك بذكاء": "Manage your money smartly", "نسخة احتياطية": "Backup", "استيراد": "Import", "الرصيد الحالي": "Current balance", "صافي أموالك • لا توجد عمليات بعد": "Your net money • No transactions yet", "صافي الشهر:": "Month net:", "ج.م": "EGP", "نسبة الادخار: —": "Savings rate: —", "إجمالي الإيرادات": "Total income", "هذا الشهر: 0 ج.م": "This month: 0 EGP", "إجمالي المصروفات": "Total expenses", "حركة الأموال": "Money flow", "الإيرادات": "Income", "المصروفات": "Expenses", "آخر 6 شهور": "Last 6 months", "6 شهور": "6 months", "سنة": "Year", "إضافة معاملة": "Add transaction", "سجّل حركتك المالية": "Record your money movement", "إيراد": "Income", "مصروف": "Expense", "المبلغ": "Amount", "التصنيف": "Category", "وصف المعاملة": "Transaction description", "التاريخ": "Date", "إضافة المعاملة": "Add the transaction", "إلغاء التعديل": "Cancel editing", "تحليلات سريعة": "Quick analytics", "من بياناتك المسجلة": "From your recorded data", "أكبر بند مصروفات هذا الشهر": "Biggest expense category this month", "سجّل مصروفاتك لتظهر هنا": "Record your expenses to see them here", "متوسط الصرف اليومي": "Average daily spending", "حسب أيام الشهر المنقضية": "Based on the days passed this month", "مصروفات الشهر مقابل الماضي": "This month's expenses vs last month", "لا توجد بيانات كافية بعد": "Not enough data yet", "ميزانية الشهر": "Monthly budget", "تعيين": "Set", "توزيع مصروفات الشهر": "This month's expense breakdown", "هدف الادخار": "Savings goal", "تعيين الهدف": "Set the goal", "تقرير الشهر والتوقّع": "Monthly report and forecast", "بيتحسب لحظيًا من معاملاتك": "Calculated live from your transactions", "مؤشر الصحة المالية": "Financial health score", "سجّل إيرادات ومصروفات الشهر وهيظهر مؤشرك هنا.": "Record this month's income and expenses and your score will appear here.", "المصروفات المتوقعة لآخر الشهر": "Expected expenses by month end", "حسب متوسط صرفك اليومي الحالي": "Based on your current average daily spending", "الصافي المتوقع لآخر الشهر": "Expected net by month end", "لو ما دخلش إيراد جديد وكملت بنفس الصرف": "If no new income comes in and you keep spending the same", "أكبر مصروف منفرد هذا الشهر": "Biggest single expense this month", "لا توجد مصروفات بعد": "No expenses yet", "عمليات الشهر": "This month's transactions", "عملية": "transaction", "متوسط المصروف الواحد: 0 ج.م": "Average single expense: 0 EGP", "أدوات مالية سريعة": "Quick money tools", "نتائج فورية وانت بتكتب": "Instant results as you type", "تقسيم الدخل 50 / 30 / 20": "Income split 50 / 30 / 20", "قاعدة بسيطة: نص دخلك للأساسيات، 30% للرفاهية، و20% للادخار والاستثمار.": "A simple rule: half your income for essentials, 30% for wants, 20% for saving and investing.", "دخلك الشهري (ج.م)": "Your monthly income (EGP)", "الأساسيات 50%": "Essentials 50%", "الرفاهية 30%": "Wants 30%", "الادخار 20%": "Saving 20%", "حاسبة الوصول لهدفك": "Goal calculator", "اكتب تمن الحاجة اللي عايزها والمدة، وهنحسب لك تحوّش كام كل شهر بعد رصيدك الحالي.": "Write the price of what you want and the duration, and we calculate how much to save monthly after your current balance.", "المبلغ المستهدف (ج.م)": "Target amount (EGP)", "المدة (شهور)": "Duration (months)", "/ شهر": "/ month", "اكتب الهدف والمدة عشان نحسبها لك.": "Write the goal and duration so we can calculate it.", "حاسبة التقسيط": "Installment calculator", "اعرف القسط الشهري وإجمالي اللي هتدفعه قبل ما تشتري أي حاجة بالتقسيط.": "Know the monthly installment and the total you will pay before buying anything in installments.", "سعر المنتج (ج.م)": "Product price (EGP)", "المقدم (ج.م)": "Down payment (EGP)", "عدد الشهور": "Number of months", "الفائدة السنوية %": "Annual interest %", "إجمالي المدفوع": "Total paid", "الزيادة عن السعر الكاش": "Extra over the cash price", "محوّل عملات بسعرك": "Currency converter at your rate", "اكتب سعر الصرف اللي معاك النهاردة، وحوّل أي مبلغ للجنيه فورًا.": "Write today's exchange rate you have, and convert any amount to EGP instantly.", "العملة": "Currency", "دولار أمريكي": "US dollar", "يورو": "Euro", "ريال سعودي": "Saudi riyal", "درهم إماراتي": "UAE dirham", "جنيه إسترليني": "British pound", "سعر العملة بالجنيه": "Currency price in EGP", "اكتب المبلغ وسعر الصرف عشان تظهر النتيجة.": "Write the amount and exchange rate to see the result.", "سجل المعاملات": "Transaction history", "0 عملية": "0 transactions", "الكل": "All", "إيرادات": "Income", "مصروفات": "Expenses", "كل الشهور": "All months", "تصدير CSV": "Export CSV", "بياناتك بتفضل معاك: صدّر نسخة احتياطية من الزر اللي فوق، واستوردها في أي وقت عشان تكمل من مكان ما وقفت.": "Your data stays with you: export a backup from the button above, and import it anytime to continue where you left off.", "معاملة جديدة": "New transaction", "تراجع": "Undo", "تبديل الوضع الليلي والنهاري": "Switch dark and light mode", "ملخص الرصيد": "Balance summary", "فترة الرسم": "Chart period", "نوع المعاملة": "Transaction type", "مبالغ سريعة": "Quick amounts", "مثال: مرتب الشهر": "e.g. Monthly salary", "الميزانية الشهرية": "Monthly budget", "حدّد ميزانيتك الشهرية (ج.م)": "Set your monthly budget (EGP)", "الميزانية الشهرية بالجنيه": "Monthly budget in EGP", "توزيع المصروفات": "Expense breakdown", "اسم الهدف (مثال: موبايل جديد)": "Goal name (e.g. New phone)", "المبلغ المستهدف بالجنيه": "Target amount in EGP", "تقرير الشهر": "Monthly report", "أدوات مالية": "Money tools", "مثال: 10000": "e.g. 10000", "مثال: 30000": "e.g. 30000", "مثال: 10": "e.g. 10", "مثال: 20000": "e.g. 20000", "مثال: 12": "e.g. 12", "0 لو بدون فوائد": "0 if interest-free", "مثال: 100": "e.g. 100", "اكتب سعر اليوم": "Write today's rate", "ابحث في معاملاتك…": "Search your transactions…", "بحث في المعاملات": "Search transactions", "فلترة حسب النوع": "Filter by type", "فلترة حسب الشهر": "Filter by month", "مفيش نت دلوقتي — اللي محفوظ عندك شغال، والباقي هيرجع أول ما النت يرجع": "No internet right now — saved content still works, the rest returns with the connection"};
+var EN={"YT Finance — إدارة أموالك": "YT Finance — Manage your money", "إدارة أموالك بذكاء": "Manage your money, smartly", "نسخة احتياطية": "Backup", "استيراد": "Import", "الرصيد الحالي": "Current balance", "صافي أموالك • لا توجد عمليات بعد": "Your net balance • No transactions yet", "صافي الشهر:": "Month net:", "ج.م": "EGP", "نسبة الادخار: —": "Savings rate: —", "إجمالي الإيرادات": "Total income", "هذا الشهر: 0 ج.م": "This month: 0 EGP", "إجمالي المصروفات": "Total expenses", "حركة الأموال": "Money flow", "الإيرادات": "Income", "المصروفات": "Expenses", "آخر 6 شهور": "Last 6 months", "6 شهور": "6 months", "سنة": "Year", "إضافة معاملة": "Add transaction", "سجّل حركتك المالية": "Log your money in and out", "إيراد": "Income", "مصروف": "Expense", "المبلغ": "Amount", "التصنيف": "Category", "وصف المعاملة": "Transaction description", "التاريخ": "Date", "إضافة المعاملة": "Add transaction", "إلغاء التعديل": "Cancel edit", "تحليلات سريعة": "Quick analytics", "من بياناتك المسجلة": "From your recorded data", "أكبر بند مصروفات هذا الشهر": "Biggest expense category this month", "سجّل مصروفاتك لتظهر هنا": "Record your expenses to see them here", "متوسط الصرف اليومي": "Average daily spending", "حسب أيام الشهر المنقضية": "Based on the days elapsed this month", "مصروفات الشهر مقابل الماضي": "This month's expenses vs last month", "لا توجد بيانات كافية بعد": "Not enough data yet", "ميزانية الشهر": "Monthly budget", "تعيين": "Set", "توزيع مصروفات الشهر": "This month's expense breakdown", "هدف الادخار": "Savings goal", "تعيين الهدف": "Set the goal", "تقرير الشهر والتوقّع": "Monthly report and forecast", "بيتحسب لحظيًا من معاملاتك": "Calculated live from your transactions", "مؤشر الصحة المالية": "Financial health score", "سجّل إيرادات ومصروفات الشهر وهيظهر مؤشرك هنا.": "Record this month's income and expenses and your score will appear here.", "المصروفات المتوقعة لآخر الشهر": "Projected expenses by month-end", "حسب متوسط صرفك اليومي الحالي": "Based on your current average daily spending", "الصافي المتوقع لآخر الشهر": "Projected net by month-end", "لو ما دخلش إيراد جديد وكملت بنفس الصرف": "If no new income comes in and spending stays the same", "أكبر مصروف منفرد هذا الشهر": "Largest single expense this month", "لا توجد مصروفات بعد": "No expenses yet", "عمليات الشهر": "This month's transactions", "عملية": "transaction", "متوسط المصروف الواحد: 0 ج.م": "Average expense: 0 EGP", "أدوات مالية سريعة": "Quick money tools", "نتائج فورية وانت بتكتب": "Instant results as you type", "تقسيم الدخل 50 / 30 / 20": "Income split 50 / 30 / 20", "قاعدة بسيطة: نص دخلك للأساسيات، 30% للرفاهية، و20% للادخار والاستثمار.": "A simple rule: half your income for essentials, 30% for wants, 20% for saving and investing.", "دخلك الشهري (ج.م)": "Your monthly income (EGP)", "الأساسيات 50%": "Essentials 50%", "الرفاهية 30%": "Wants 30%", "الادخار 20%": "Saving 20%", "حاسبة الوصول لهدفك": "Goal calculator", "اكتب تمن الحاجة اللي عايزها والمدة، وهنحسب لك تحوّش كام كل شهر بعد رصيدك الحالي.": "Enter the price of what you want and the timeframe, and we'll work out how much to save each month after your current balance.", "المبلغ المستهدف (ج.م)": "Target amount (EGP)", "المدة (شهور)": "Timeframe (months)", "/ شهر": "/ month", "اكتب الهدف والمدة عشان نحسبها لك.": "Enter the goal and timeframe and we'll calculate it.", "حاسبة التقسيط": "Installment calculator", "اعرف القسط الشهري وإجمالي اللي هتدفعه قبل ما تشتري أي حاجة بالتقسيط.": "See the monthly installment and the total you'll pay before buying anything on installments.", "سعر المنتج (ج.م)": "Product price (EGP)", "المقدم (ج.م)": "Down payment (EGP)", "عدد الشهور": "Number of months", "الفائدة السنوية %": "Annual interest %", "إجمالي المدفوع": "Total paid", "الزيادة عن السعر الكاش": "Extra over the cash price", "محوّل عملات بسعرك": "Currency converter at your rate", "اكتب سعر الصرف اللي معاك النهاردة، وحوّل أي مبلغ للجنيه فورًا.": "Enter today's exchange rate and convert any amount to EGP instantly.", "العملة": "Currency", "دولار أمريكي": "US dollar", "يورو": "Euro", "ريال سعودي": "Saudi riyal", "درهم إماراتي": "UAE dirham", "جنيه إسترليني": "British pound", "سعر العملة بالجنيه": "Rate in EGP", "اكتب المبلغ وسعر الصرف عشان تظهر النتيجة.": "Enter the amount and exchange rate to see the result.", "سجل المعاملات": "Transaction history", "0 عملية": "0 transactions", "الكل": "All", "إيرادات": "Income", "مصروفات": "Expenses", "كل الشهور": "All months", "تصدير CSV": "Export CSV", "بياناتك محفوظة على جهازك تلقائيًا وبتفضل موجودة لما ترجع. ولو عايز نسخة احتياطية إضافية، صدّرها من الزر اللي فوق واستوردها في أي وقت.": "Your data is saved on your device automatically and will still be here when you come back. For an extra backup, export it from the button above and import it anytime.", "معاملة جديدة": "New transaction", "تراجع": "Undo", "تبديل الوضع الليلي والنهاري": "Switch dark and light mode", "ملخص الرصيد": "Balance summary", "فترة الرسم": "Chart period", "نوع المعاملة": "Transaction type", "مبالغ سريعة": "Quick amounts", "مثال: مرتب الشهر": "e.g. Monthly salary", "الميزانية الشهرية": "Monthly budget", "حدّد ميزانيتك الشهرية (ج.م)": "Set your monthly budget (EGP)", "الميزانية الشهرية بالجنيه": "Monthly budget in EGP", "توزيع المصروفات": "Expense breakdown", "اسم الهدف (مثال: موبايل جديد)": "Goal name (e.g. New phone)", "المبلغ المستهدف بالجنيه": "Target amount in EGP", "تقرير الشهر": "Monthly report", "أدوات مالية": "Money tools", "مثال: 10000": "e.g. 10000", "مثال: 30000": "e.g. 30000", "مثال: 10": "e.g. 10", "مثال: 20000": "e.g. 20000", "مثال: 12": "e.g. 12", "0 لو بدون فوائد": "0 if interest-free", "مثال: 100": "e.g. 100", "اكتب سعر اليوم": "Write today's rate", "ابحث في معاملاتك…": "Search your transactions…", "بحث في المعاملات": "Search transactions", "فلترة حسب النوع": "Filter by type", "فلترة حسب الشهر": "Filter by month", "مفيش نت دلوقتي — اللي محفوظ عندك شغال، والباقي هيرجع أول ما النت يرجع": "You're offline — saved content still works, and the rest will be back when you reconnect", "شعار YT Finance": "YT Finance logo", "راتب": "Salary", "عمل حر": "Freelance", "استثمار": "Investment", "هدية": "Gift", "كل تطبيقاتنا وتحديثاتها على YT Store": "All our apps and updates on YT Store", "أخرى": "Other", "أكل وشرب": "Food & drink", "مواصلات": "Transport", "فواتير": "Bills", "تسوق": "Shopping", "صحة": "Health", "تعليم": "Education", "ترفيه": "Entertainment", "اتكررت المعاملة بتاريخ اليوم": "Transaction repeated with today's date", "اكتب اسم الهدف والمبلغ المستهدف": "Enter a goal name and target amount", "اكتب مبلغ أكبر من صفر عشان نسجل المعاملة.": "Enter an amount greater than zero to record the transaction.", "اكتب ميزانية أكبر من صفر": "Enter a budget greater than zero", "الملف ده مش نسخة احتياطية صالحة من YT Finance": "That file isn't a valid YT Finance backup", "معرفناش نقرأ الملف، جرّب تاني": "Couldn't read that file — try again", "لا توجد معاملات لتصديرها بعد": "No transactions to export yet", "تم إلغاء الميزانية": "Budget removed", "تم إلغاء هدف الادخار": "Savings goal removed", "تم تحديث المعاملة": "Transaction updated", "تم تسجيل الإيراد": "Income recorded", "تم تسجيل المصروف": "Expense recorded", "تم تصدير النسخة الاحتياطية": "Backup exported", "تم تصدير ملف CSV": "CSV file exported", "تم تعيين ميزانية الشهر": "Monthly budget set", "تم تعيين هدف الادخار": "Savings goal set", "تم حذف المعاملة": "Transaction deleted", "رصيدك الحالي مكفّي الهدف أصلًا، مبروك!": "Your current balance already covers the goal — congrats!", "وصلت لهدفك، مبروك": "You've reached your goal — congrats!", "إلغاء الميزانية": "Remove budget", "إلغاء الهدف": "Remove goal", "تعديل معاملة": "Edit transaction", "حفظ التعديل": "Save changes", "سجلّك فاضي لسه": "Your history is still empty", "ابدأ بأول معاملة: مرتبك، مصروف النهاردة، أي حركة. كل عملية هتتحدث بيها الرصيد والرسوم والتحليلات فورًا.": "Start with your first transaction: your salary, today's spending, anything. Every entry updates your balance, charts and insights instantly.", "لا توجد نتائج مطابقة": "No matching results", "جرّب تغيير كلمة البحث أو الفلاتر.": "Try changing your search or filters.", "لا توجد مصروفات مسجلة هذا الشهر بعد.": "No expenses recorded this month yet.", "لسه مفيش حركة مسجلة — أول معاملة هتظهر هنا على طول": "Nothing recorded yet — your first transaction will show up here right away", "حدّد سقف مصروفاتك للشهر، وهنحسب لك المتبقي والمسموح يوميًا لآخر الشهر.": "Set your spending cap for the month, and we'll track what's left and your daily allowance until month-end.", "حط هدف ادخار — موبايل، كورس، أي حاجة — وتابع قربك منه من رصيدك الحالي.": "Set a savings goal — a phone, a course, anything — and track your progress from your current balance.", "بتصرف أقل من الشهر الماضي، عاش": "You're spending less than last month — nice work", "بتصرف أكتر من الشهر الماضي": "You're spending more than last month", "نفس مستوى الشهر الماضي": "Same level as last month", "ممتاز": "Excellent", "جيد": "Good", "يحتاج انتباه": "Needs attention", "خطر": "At risk", "اليوم": "Today", "أمس": "Yesterday", "مفيش إيرادات مسجلة الشهر ده، فالمؤشر منخفض. سجّل دخلك عشان يتحسب صح.": "No income recorded this month, so the score is low. Record your income for an accurate score.", "آخر 12 شهر": "Last 12 months", "صرفت": "Spent", "من": "of", "المتبقي": "Remaining", "حوالي": "about", "في اليوم": "per day", "تجاوزت الميزانية بـ": "Over budget by", "معاك": "You have", "فاضل": "Left to go"};
 var lang=window.__ytLang||"ar";
 var orig=new WeakMap(), attrOrig=new WeakMap();
 function norm(s){return s.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u2190-\u21FF\u2B00-\u2BFF]/gu,"").replace(/\s+/g," ").trim()}
+var PAT=[
+ [/^هذا الشهر: ([\d,.-]+) ج\.م$/,"This month: $1 EGP"],
+ [/^نسبة الادخار: ([\d.,-]+)%$/,"Savings rate: $1%"],
+ [/^صافي الشهر: (.*)$/,"Month net: $1"],
+ [/^صافي أموالك • ([\d,]+) عملية مسجلة$/,function(m,n){return "Your net balance • "+n+(n==="1"?" transaction recorded":" transactions recorded")}],
+ [/^([\d,]+) عملية مسجلة$/,function(m,n){return n+(n==="1"?" transaction recorded":" transactions recorded")}],
+ [/^([\d,]+) عملية$/,function(m,n){return n+(n==="1"?" transaction":" transactions")}],
+ [/^متوسط المصروف الواحد: ([\d,.-]+) ج\.م$/,"Average expense: $1 EGP"],
+ [/^تم استيراد ([\d,]+) عملية بنجاح$/,function(m,n){return "Imported "+n+(n==="1"?" transaction":" transactions")+" successfully"}],
+ [/^فاضل لك ([\d,.-]+) ج\.م بعد رصيدك الحالي \(([\d,.-]+) ج\.م\) على ([\d,]+) شهر\.$/,"You still need $1 EGP after your current balance ($2 EGP) over $3 months."],
+ [/^المتبقي (.*)$/,"Remaining $1"],[/^صرفت (.*)$/,"Spent $1"],
+ [/^فاضل (.*)$/,"Left $1"],[/^معاك (.*)$/,"You have $1"],
+ [/^تجاوزت الميزانية بـ (.*)$/,"You're over budget by $1"],
+ [/^([\d.,-]+)% من الميزانية$/,"$1% of budget"],
+ [/^([\d.,-]+)% من مصروفات الشهر$/,"$1% of this month's expenses"],
+ [/^([\d.,-]+)% اكتمل$/,"$1% complete"],
+ [/^نسبة ادخارك الشهر ده ([\d.,-]+)%(.*)$/,"Your savings rate this month is $1%$2"],
+ [/^نسبة ادخار الشهر: ([\d.,-]+)%$/,"This month's savings rate: $1%"],
+ [/^مؤشر الصحة المالية: (ممتاز|جيد|يحتاج انتباه|خطر)$/,function(m,w){var C={"ممتاز":"Excellent","جيد":"Good","يحتاج انتباه":"Needs attention","خطر":"At risk"};return "Financial health score: "+C[w]}],
+ [/^([\d,]+) عملية من أصل ([\d,]+)$/,"$1 of $2 transactions"],
+ [/^الإجمالي: ([\d,.-]+) ج\.م$/,"Total: $1 EGP"],
+ [/^الإجمالي: (.*)$/,"Total: $1"],
+ [/^المبلغ \(ج\.م\)$/,"Amount (EGP)"],
+ [/^من أصل (.*)$/,"of $1"],
+ [/\. حدّد ميزانية عشان المؤشر يبقى أدق\.$/,". Set a budget for a more accurate score."],
+ [/وعدّيت ميزانيتك\.$/,"and you've gone over your budget."],
+ [/ولسه جوه ميزانيتك\.$/,"and you're still within budget."],
+ [/الاثنين/g,"Monday"],[/الثلاثاء/g,"Tuesday"],[/الأربعاء/g,"Wednesday"],[/الخميس/g,"Thursday"],
+ [/الجمعة/g,"Friday"],[/السبت/g,"Saturday"],[/الأحد/g,"Sunday"],
+ [/يناير/g,"January"],[/فبراير/g,"February"],[/مارس/g,"March"],[/أبريل/g,"April"],
+ [/مايو/g,"May"],[/يونيو/g,"June"],[/يوليو/g,"July"],[/أغسطس/g,"August"],
+ [/سبتمبر/g,"September"],[/أكتوبر/g,"October"],[/نوفمبر/g,"November"],[/ديسمبر/g,"December"],
+ [/ج\.م/g,"EGP"]
+];
+function trPat(key){var v=key.replace(/[\u0660-\u0669]/g,function(d){return "0123456789".charAt(d.charCodeAt(0)-0x660)}).replace(/\u066A/g,"%").replace(/\u060C/g,",");
+ for(var i=0;i<PAT.length;i++)v=v.replace(PAT[i][0],PAT[i][1]);
+ return /[\u0600-\u06FF]/.test(v)?null:v}
 function trText(node){
   if(!orig.has(node))orig.set(node,node.nodeValue);
   var ar=orig.get(node);
   if(lang==="ar"){if(node.nodeValue!==ar)node.nodeValue=ar;return}
-  var key=norm(ar);if(!key||!EN[key])return;
+  var key=norm(ar);if(!key)return;
+  var en=EN[key]||trPat(key);if(!en)return;
   var lead=(ar.match(/^\s*/)||[""])[0],tail=(ar.match(/\s*$/)||[""])[0];
-  var v=lead+EN[key]+tail;
+  var v=lead+en+tail;
   if(node.nodeValue!==v)node.nodeValue=v;
 }
 function trAttrs(el){
-  ["placeholder","title","aria-label"].forEach(function(a){
+  ["placeholder","title","aria-label","label"].forEach(function(a){
     if(!el.hasAttribute||!el.hasAttribute(a))return;
     var rec=attrOrig.get(el)||{};attrOrig.set(el,rec);
     if(!(a in rec))rec[a]=el.getAttribute(a);
     var ar=rec[a],key=norm(ar||"");
-    el.setAttribute(a,lang==="en"&&EN[key]?EN[key]:ar);
+    el.setAttribute(a,lang==="en"&&key?(EN[key]||trPat(key)||ar):ar);
   });
 }
 var busy=false;
@@ -1905,7 +1956,7 @@ function translate(root){
     }});
     var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
     nodes.forEach(trText);
-    (root||document).querySelectorAll&& (root||document).querySelectorAll("[placeholder],[title],[aria-label]").forEach(trAttrs);
+    (root||document).querySelectorAll&& (root||document).querySelectorAll("[placeholder],[title],[aria-label],optgroup[label]").forEach(trAttrs);
     var tk=norm(document.title);
     if(lang==="en"&&EN[tk])document.title=EN[tk];
   }catch(e){}
